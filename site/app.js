@@ -87,6 +87,7 @@ function applyTheme(theme) {
   const dark = theme === "carbon";
   if (themeButton) themeButton.setAttribute("aria-pressed", String(!dark));
   if (themeLabel) themeLabel.textContent = dark ? "Bone mode" : "Carbon mode";
+  paintSwatches();
   try {
     localStorage.setItem("ares-theme", theme);
   } catch {
@@ -111,12 +112,31 @@ try {
 
 const signalOptions = document.querySelectorAll("[data-signal-option]");
 const signalReadout = document.querySelector("[data-plot-signal]");
+const signalHex = {
+  vermilion: { carbon: "#ff5a36", bone: "#b92a0b" },
+  cobalt: { carbon: "#6b8aff", bone: "#2044c2" },
+  acid: { carbon: "#cdf25a", bone: "#4a6500" },
+  marigold: { carbon: "#ffb72b", bone: "#845000" },
+  moss: { carbon: "#79cc91", bone: "#196a37" },
+  rose: { carbon: "#ff7590", bone: "#ae1a43" },
+  ice: { carbon: "#72d8e8", bone: "#006775" },
+  clay: { carbon: "#f0966b", bone: "#8e3b16" },
+};
+
+function paintSwatches() {
+  const mode = root.dataset.theme === "bone" ? "bone" : "carbon";
+  signalOptions.forEach((button) => {
+    const hex = signalHex[button.dataset.signalOption]?.[mode];
+    if (hex) button.style.setProperty("--swatch", hex);
+  });
+}
 
 function applySignal(signal) {
   root.dataset.signal = signal;
   signalOptions.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.signalOption === signal));
   });
+  paintSwatches();
   if (signalReadout) signalReadout.textContent = signal.toUpperCase();
   try {
     localStorage.setItem("ares-signal", signal);
@@ -173,4 +193,5 @@ if (copyButton) {
   });
 }
 
+paintSwatches();
 plotterField();

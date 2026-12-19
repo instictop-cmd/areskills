@@ -76,11 +76,18 @@ h3 {
   letter-spacing: var(--tracking-tight);
 }
 
-h2 em {
+.hero + .band h2 em,
+.section-head h2 em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.02em;
+}
+
+.band + .band .section-head h2 em {
+  font-family: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
 }
 
 ul,
@@ -186,7 +193,7 @@ ol {
   border-left: 1px solid var(--rule);
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.4;
   letter-spacing: 0.09em;
 }
@@ -402,7 +409,7 @@ ol {
   background: transparent;
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
   transition:
     color var(--duration-micro) var(--ease-mechanical),
@@ -455,7 +462,7 @@ ol {
 .hero-specs dt {
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wider);
 }
 
@@ -482,7 +489,7 @@ ol {
   gap: 12px;
   padding: 12px 16px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
@@ -495,7 +502,7 @@ ol {
 .plotter-foot {
   border-top: 1px solid var(--rule);
   color: var(--ink-dim);
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .plotter-title {
@@ -596,7 +603,7 @@ ol {
   border-top: 1px solid var(--rule);
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
 }
 
@@ -680,7 +687,7 @@ ol {
   margin-top: 8px;
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
@@ -760,7 +767,7 @@ ol {
   background: none;
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -807,7 +814,7 @@ ol {
   border-bottom: 1px solid var(--rule);
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }
@@ -849,7 +856,7 @@ ol {
   padding: 8px 0;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .spec-list dt { color: var(--ink-dim); letter-spacing: var(--tracking-wide); }
@@ -873,7 +880,7 @@ ol {
   background: transparent;
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   text-align: left;
   transition:
@@ -925,7 +932,7 @@ ol {
   gap: 12px;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
 }
 
@@ -958,7 +965,7 @@ ol {
   margin-bottom: 8px;
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
 }
 
@@ -970,7 +977,7 @@ ol {
 
 .meter-label small {
   color: var(--ink-dim);
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .segmented-meter {
@@ -997,7 +1004,7 @@ ol {
   border: 1px solid transparent;
   border-radius: 0;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   transition:
@@ -1085,10 +1092,12 @@ ol {
 }
 
 .footer-mark {
-  font-family: var(--font-dot);
+  font-family: var(--font-sans);
+  font-stretch: var(--font-display-stretch);
+  font-weight: 700;
   font-size: clamp(64px, 10vw, 148px);
   line-height: 0.8;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .footer-line {
@@ -1117,7 +1126,7 @@ ol {
   margin-bottom: 6px;
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wider);
 }
 
@@ -1134,7 +1143,7 @@ ol {
   max-width: 24ch;
   color: var(--ink-dim) !important;
   font-family: var(--font-mono) !important;
-  font-size: 8px !important;
+  font-size: 11px !important;
   line-height: 1.5;
   letter-spacing: 0.02em !important;
 }
@@ -1148,7 +1157,7 @@ ol {
   border-top: 1px solid var(--rule);
   color: var(--ink-dim);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: var(--tracking-wide);
 }
 
@@ -1191,8 +1200,23 @@ ol {
 }
 
 @media (max-width: 900px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 10px;
+  }
+
   .site-nav {
-    display: none;
+    order: 3;
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+    margin-left: 0;
+    padding-bottom: 2px;
+  }
+
+  .site-nav a {
+    white-space: nowrap;
   }
 
   .header-tools {
@@ -1203,6 +1227,10 @@ ol {
   .section-head-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+
+  .band > .section-head:not(.section-head-row) h2 {
+    grid-column: 1;
   }
 
   .section-note {
@@ -1290,13 +1318,13 @@ ol {
   }
 
   .plotter-ascii {
-    font-size: 7px;
+    font-size: 10px;
     line-height: 1.2;
   }
 
   .plotter-readout {
     gap: 12px;
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .plotter-foot span:nth-child(2) {
@@ -1361,7 +1389,7 @@ ol {
   }
 
   .specimen-status {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .footer-columns {
@@ -1379,7 +1407,7 @@ ol {
   }
 
   .text-button {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .install-command {
@@ -1396,7 +1424,7 @@ ol {
   }
 
   .plotter-foot {
-    font-size: 7px;
+    font-size: 10px;
   }
 
   .signal-swatches {

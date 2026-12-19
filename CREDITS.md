@@ -15,6 +15,6 @@ assets were copied from them.
 Bundled font files are licensed under the SIL Open Font License 1.1. Their
 license files ship beside the fonts in `skills/ares-design/assets/fonts/`.
 
-- Instrument Sans and Instrument Serif — Rodrigo Fuenzalida / Instrument
-- Geist Mono — Vercel
-- Doto — Olexa Volochay
+- Archivo — Omnibus-Type
+- Fraunces — Phaedra Charles / Undercase Type
+- Martian Mono — Evil Martians

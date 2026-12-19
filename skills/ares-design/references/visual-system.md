@@ -49,10 +49,9 @@ Data series start with the signal, then ink, dim ink, a strong rule, success, an
 ## Type
 
 House families:
-- **Instrument Sans** for display and body. Use tight tracking at large sizes, normal tracking for reading.
-- **Instrument Serif** for one editorial display or emphasis moment. Italic is a spice, not a base.
-- **Geist Mono** for data, labels, coordinates, code, and technical metadata. Use `font-variant-numeric: tabular-nums`.
-- **Doto** for a single dot-matrix numeral or hero glyph. Never body copy, never a whole headline unless the brief is explicitly about that effect.
+- **Archivo** for display and body. Use `font-stretch: 62%` for the signature condensed display voice at large sizes, and normal width for reading. Tight tracking at display sizes; normal tracking for body.
+- **Fraunces** for one editorial display or emphasis moment. Italic is a spice, not a base; use it at most once per page.
+- **Martian Mono** for data, labels, coordinates, code, and technical metadata. Use `font-variant-numeric: tabular-nums` and never below 11px.
 
 Rules:
 - Maximum three families and three sizes per view. Hierarchy comes from scale, space, and weight before adding another size.

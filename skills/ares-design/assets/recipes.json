@@ -6,11 +6,11 @@
     "defaultSignal": "vermilion",
     "defaultDials": { "density": 5, "variance": 6, "plotter": 4, "motion": "mechanical" },
     "typeRoles": {
-      "display": "Instrument Sans, tight tracking at large sizes",
-      "body": "Instrument Sans at a comfortable reading measure",
-      "editorial": "Instrument Serif for one display or emphasis moment",
-      "data": "Geist Mono with tabular numerals",
-      "dot": "Doto for one plotter numeral, never body copy"
+      "display": "Archivo, condensed (font-stretch 62%) at 500 for the signature display voice",
+      "body": "Archivo at normal width for a comfortable reading measure",
+      "editorial": "Fraunces italic for one display or emphasis moment",
+      "data": "Martian Mono with tabular numerals, never below 11px",
+      "dot": "Dot-matrix plotter glyphs drawn in SVG or CSS, never a font gimmick"
     }
   },
   "expressions": {

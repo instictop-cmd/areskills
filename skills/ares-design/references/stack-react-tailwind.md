@@ -21,9 +21,9 @@ Keep the design system in tokens and semantic components, not in a pile of utili
   --color-ink-muted: #b0aea2;
   --color-rule: #262622;
   --color-signal: #ff5a36;
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
   --spacing: 0.25rem;
 }
 
