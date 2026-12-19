@@ -4,7 +4,8 @@
   "description": "A design skill for AI coding agents: structure, signal, plotter graphics and mechanical motion.",
   "type": "module",
   "bin": {
-    "ares": "./bin/ares.mjs"
+    "ares": "./bin/ares.mjs",
+    "areskills": "./bin/ares.mjs"
   },
   "files": [
     "bin/",

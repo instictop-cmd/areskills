@@ -36,6 +36,17 @@ npx areskills init
 This installs the `ares-design` skill for the agents you choose. It does not
 modify your home directory from an npm postinstall hook.
 
+```sh
+npx areskills init --project                 # install into this repo
+npx areskills init --agent claude,codex      # choose targets
+npx areskills init --path .agents/skills     # explicit skills directory
+npx areskills check ./index.html             # audit a page
+```
+
+`init` is idempotent, records the installed version, and refuses to overwrite a
+locally edited skill without `--force` (which keeps a timestamped backup).
+`check` reports objective HTML/CSS problems and exits non-zero on failures.
+
 ## The four expressions
 
 | Expression | Character | Use |
@@ -53,10 +64,11 @@ Requires Node 20+.
 git clone https://github.com/instictop-cmd/areskills.git
 cd areskills
 npm test
-npm run serve
+npm run serve        # http://127.0.0.1:4173
 ```
 
 The showcase in `site/` is also the reference implementation of the system.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workspace and quality bar.
 
 ## License
 
