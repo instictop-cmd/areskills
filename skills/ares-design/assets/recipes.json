@@ -1,0 +1,86 @@
+{
+  "$schema": "https://areskills.dev/schema/recipes-1.json",
+  "version": 1,
+  "house": {
+    "modes": ["carbon", "bone"],
+    "defaultSignal": "vermilion",
+    "defaultDials": { "density": 5, "variance": 6, "plotter": 4, "motion": "mechanical" },
+    "typeRoles": {
+      "display": "Instrument Sans, tight tracking at large sizes",
+      "body": "Instrument Sans at a comfortable reading measure",
+      "editorial": "Instrument Serif for one display or emphasis moment",
+      "data": "Geist Mono with tabular numerals",
+      "dot": "Doto for one plotter numeral, never body copy"
+    }
+  },
+  "expressions": {
+    "editorial": {
+      "summary": "Type-led, asymmetric, generous negative space.",
+      "bestFor": ["portfolio", "studio", "launch", "story", "campaign"],
+      "dials": { "density": 3, "variance": 7, "plotter": 3, "motion": "mechanical" },
+      "layout": ["oversized opening statement", "index or contents", "one full-bleed evidence section", "quiet close"],
+      "avoid": ["centered hero", "card grid as the whole page", "decorative serif everywhere"]
+    },
+    "instrument": {
+      "summary": "Task-first, measured, compact, data as the visual.",
+      "bestFor": ["dashboard", "developer tool", "operations", "finance", "admin"],
+      "dials": { "density": 7, "variance": 3, "plotter": 4, "motion": "mechanical" },
+      "layout": ["command or context rail", "answer strip", "evidence grid", "detail or table", "live status"],
+      "avoid": ["marketing hero above the task", "random numbers", "colour-only charts", "equal-weight cards"]
+    },
+    "poster": {
+      "summary": "Few elements at extreme scale with one loud signal field.",
+      "bestFor": ["event", "drop", "campaign", "announcement", "editorial cover"],
+      "dials": { "density": 2, "variance": 8, "plotter": 5, "motion": "mechanical" },
+      "layout": ["one statement", "one graphic field", "essential detail block", "single action"],
+      "avoid": ["three competing headlines", "badge soup", "tiny ornamental labels with no meaning"]
+    },
+    "index": {
+      "summary": "Ordered, precise, navigable, evidence on demand.",
+      "bestFor": ["docs", "archive", "catalogue", "case study index", "changelog"],
+      "dials": { "density": 5, "variance": 2, "plotter": 3, "motion": "mechanical" },
+      "layout": ["sticky context", "filter or legend", "dense list or table", "detail view", "keyboard states"],
+      "avoid": ["mystery-meat navigation", "nested card stacks", "unlabelled icons"]
+    }
+  },
+  "signals": [
+    { "name": "Vermilion", "id": "vermilion", "character": "heat, action, warning without alarm" },
+    { "name": "Cobalt", "id": "cobalt", "character": "technical, cool, trustworthy" },
+    { "name": "Acid", "id": "acid", "character": "energy, newness, controlled disruption" },
+    { "name": "Marigold", "id": "marigold", "character": "warmth, attention, editorial" },
+    { "name": "Moss", "id": "moss", "character": "growth, calm, natural systems" },
+    { "name": "Rose", "id": "rose", "character": "human, expressive, cultural" },
+    { "name": "Ice", "id": "ice", "character": "information, precision, instrument" },
+    { "name": "Clay", "id": "clay", "character": "material, place, craft" }
+  ],
+  "motion": {
+    "still": {
+      "summary": "No optional motion. State feedback only.",
+      "entrance": "none",
+      "budget": 0
+    },
+    "mechanical": {
+      "summary": "One entrance family and one feedback family.",
+      "entrance": "opacity plus <=8px shift, or a single rule/clip draw",
+      "budget": 2,
+      "durations": { "state": "140-180ms", "entrance": "320-460ms", "data": "240ms" }
+    },
+    "directed": {
+      "summary": "One extra purposeful scroll or sequence moment, only if it explains the subject.",
+      "entrance": "mechanical, plus one directed sequence",
+      "budget": 3
+    }
+  },
+  "plotterDevices": [
+    "registration frame",
+    "measurement ruler",
+    "coordinate readout",
+    "ascii schematic",
+    "character-density field",
+    "dot-matrix raster",
+    "segmented meter",
+    "calibrated plot",
+    "oversized index numeral",
+    "live spec-sheet annotation"
+  ]
+}

@@ -1,0 +1,265 @@
+/* ARES design tokens
+ * Fonts live in ./fonts. Put data-theme and data-signal on the same root
+ * element (usually <html>) so signal variants resolve correctly.
+ */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("./fonts/instrument-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/instrument-serif-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono-symbols.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+@font-face {
+  font-family: "Doto";
+  src: url("./fonts/doto-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* ── Signal colours ───────────────────────────────────────────────
+ * Each pair is validated for at least 4.5:1 against its intended canvas.
+ */
+[data-signal="vermilion"] { --signal-dark: #ff5a36; --signal-light: #b92a0b; }
+[data-signal="cobalt"]    { --signal-dark: #6b8aff; --signal-light: #2044c2; }
+[data-signal="acid"]      { --signal-dark: #cdf25a; --signal-light: #4a6500; }
+[data-signal="marigold"]  { --signal-dark: #ffb72b; --signal-light: #845000; }
+[data-signal="moss"]      { --signal-dark: #79cc91; --signal-light: #196a37; }
+[data-signal="rose"]      { --signal-dark: #ff7590; --signal-light: #ae1a43; }
+[data-signal="ice"]       { --signal-dark: #72d8e8; --signal-light: #006775; }
+[data-signal="clay"]      { --signal-dark: #f0966b; --signal-light: #8e3b16; }
+
+/* ── Carbon (dark) ─────────────────────────────────────────────── */
+:root,
+[data-theme="carbon"] {
+  color-scheme: dark;
+
+  --canvas: #080807;
+  --canvas-deep: #050504;
+  --surface: #0f0f0d;
+  --surface-raised: #161613;
+  --surface-sunken: #0b0b09;
+  --inverse: #f2efe5;
+  --inverse-ink: #11110f;
+
+  --ink: #f0eee4;
+  --ink-muted: #b0aea2;
+  --ink-dim: #858378;
+  --ink-faint: #5d5c55;
+
+  --rule: #262622;
+  --rule-strong: #3b3a34;
+  --rule-dashed: #2e2e29;
+
+  --signal: var(--signal-dark, #ff5a36);
+  --signal-ink: #080807;
+  --signal-soft: color-mix(in srgb, var(--signal) 14%, transparent);
+  --signal-line: color-mix(in srgb, var(--signal) 45%, transparent);
+
+  --success: #79cc91;
+  --warning: #ffb72b;
+  --danger: #ff6b6b;
+  --info: #72d8e8;
+
+  --focus: var(--signal);
+  --selection: color-mix(in srgb, var(--signal) 32%, transparent);
+}
+
+/* ── Bone (light) ──────────────────────────────────────────────── */
+[data-theme="bone"] {
+  color-scheme: light;
+
+  --canvas: #f2efe5;
+  --canvas-deep: #e9e5d8;
+  --surface: #faf8f0;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ebe7da;
+  --inverse: #11110f;
+  --inverse-ink: #f2efe5;
+
+  --ink: #191814;
+  --ink-muted: #56544c;
+  --ink-dim: #76736a;
+  --ink-faint: #a6a297;
+
+  --rule: #d8d3c5;
+  --rule-strong: #b8b2a2;
+  --rule-dashed: #ccc6b7;
+
+  --signal: var(--signal-light, #b92a0b);
+  --signal-ink: #f2efe5;
+  --signal-soft: color-mix(in srgb, var(--signal) 12%, transparent);
+  --signal-line: color-mix(in srgb, var(--signal) 40%, transparent);
+
+  --success: #196a37;
+  --warning: #845000;
+  --danger: #b42318;
+  --info: #006775;
+
+  --focus: var(--signal);
+  --selection: color-mix(in srgb, var(--signal) 24%, transparent);
+}
+
+/* ── Type ──────────────────────────────────────────────────────── */
+:root {
+  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
+  --font-dot: "Doto", "Geist Mono", monospace;
+
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 16px;
+  --text-md: 19px;
+  --text-lg: 24px;
+  --text-xl: clamp(28px, 2.6vw, 36px);
+  --text-2xl: clamp(38px, 4.5vw, 56px);
+  --text-3xl: clamp(54px, 7.2vw, 92px);
+  --text-4xl: clamp(72px, 12vw, 168px);
+
+  --leading-none: 0.88;
+  --leading-tight: 1.02;
+  --leading-snug: 1.18;
+  --leading-normal: 1.45;
+  --leading-relaxed: 1.62;
+
+  --tracking-tight: -0.038em;
+  --tracking-snug: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.045em;
+  --tracking-wider: 0.11em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
+
+/* ── Space ─────────────────────────────────────────────────────── */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  --section-sm: clamp(48px, 6vw, 80px);
+  --section-md: clamp(72px, 9vw, 128px);
+  --section-lg: clamp(104px, 13vw, 192px);
+
+  --gutter: clamp(16px, 3.5vw, 48px);
+  --page-max: 1440px;
+  --measure: 66ch;
+  --measure-narrow: 46ch;
+  --header-height: 68px;
+  --rail-width: 232px;
+}
+
+/* ── Shape & depth ────────────────────────────────────────────── */
+:root {
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-2: 6px;
+  --radius-pill: 999px;
+  --border-hairline: 1px;
+  --border-thick: 2px;
+  --shadow-none: none;
+}
+
+/* ── Motion ───────────────────────────────────────────────────── */
+:root {
+  --duration-instant: 90ms;
+  --duration-micro: 140ms;
+  --duration-short: 180ms;
+  --duration-medium: 300ms;
+  --duration-long: 460ms;
+
+  --ease-mechanical: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-linear: linear;
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Motion levels: still / mechanical (default) / directed. */
+[data-motion="still"] {
+  --duration-micro: 0ms;
+  --duration-short: 0ms;
+  --duration-medium: 0ms;
+  --duration-long: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-micro: 0ms;
+    --duration-short: 0ms;
+    --duration-medium: 0ms;
+    --duration-long: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Layers ───────────────────────────────────────────────────── */
+:root {
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-overlay: 20;
+  --z-modal: 30;
+  --z-system: 40;
+}
+
+/* ── Data ─────────────────────────────────────────────────────── */
+:root {
+  --series-1: var(--signal);
+  --series-2: var(--ink);
+  --series-3: var(--ink-dim);
+  --series-4: var(--rule-strong);
+  --series-5: var(--success);
+  --series-6: var(--warning);
+  --plot-grid: var(--rule);
+  --plot-axis: var(--ink-dim);
+}
