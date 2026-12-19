@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="carbon" data-signal="ice" data-motion="mechanical">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meridian Ground Control: an ARES dashboard specimen for monitoring satellite link quality.">
+  <title>Meridian Ground Control — ARES specimen</title>
+  <link rel="preload" href="../../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="app-brand" href="../../index.html" aria-label="ARES showcase home">
+        <span class="app-brand-mark" aria-hidden="true">M</span>
+        <span>MERIDIAN</span>
+        <span class="app-brand-sub">GROUND CONTROL</span>
+      </a>
+      <div class="app-header-meta">
+        <span class="sample-tag">SAMPLE DATA</span>
+        <span class="header-clock" data-clock>--:--:-- UTC</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <span aria-hidden="true">[ ]</span><span data-theme-label>Bone</span>
+        </button>
+      </div>
+    </header>
+
+    <aside class="app-rail" aria-label="Sections">
+      <nav class="rail-nav">
+        <a href="#overview" aria-current="page"><span class="rail-index">01</span>Overview</a>
+        <a href="#stations"><span class="rail-index">02</span>Stations</a>
+        <a href="#events"><span class="rail-index">03</span>Events</a>
+        <a href="#link-budget"><span class="rail-index">04</span>Link budget</a>
+      </nav>
+      <div class="rail-foot">
+        <span>PACIFIC SECTOR</span>
+        <span>SESSION 44-C</span>
+        <span class="rail-live"><i aria-hidden="true"></i> TELEMETRY NOMINAL</span>
+      </div>
+    </aside>
+
+    <main class="app-main" id="main">
+      <section class="page-head" id="overview" aria-labelledby="page-title">
+        <div>
+          <p class="page-kicker">LINK OPERATIONS / <span data-region-label>ALL REGIONS</span></p>
+          <h1 id="page-title">Ground station health</h1>
+        </div>
+        <div class="page-head-right">
+          <span class="status-word" data-fleet-status><i aria-hidden="true"></i> NOMINAL</span>
+          <span class="page-stamp">REV 04 / <span data-clock>--:--</span> UTC</span>
+        </div>
+      </section>
+
+      <section class="answer-strip" aria-label="Fleet summary">
+        <div class="answer-primary">
+          <span class="answer-label">MEDIAN LINK MARGIN</span>
+          <p class="answer-value"><span data-metric-margin>12.4</span><small>dB</small></p>
+          <span class="answer-delta" data-metric-delta>+0.8 vs prior window</span>
+        </div>
+        <dl class="answer-grid">
+          <div><dt>STATIONS</dt><dd data-metric-stations>4<small>/4</small></dd></div>
+          <div><dt>PACKET LOSS</dt><dd data-metric-loss>0.04<small>%</small></dd></div>
+          <div><dt>THROUGHPUT</dt><dd data-metric-bitrate>3.8<small>Gbps</small></dd></div>
+          <div><dt>OPEN EVENTS</dt><dd data-metric-events>2</dd></div>
+        </dl>
+      </section>
+
+      <section class="controls" aria-label="Filters">
+        <div class="control-group">
+          <span class="control-label" id="range-label">WINDOW</span>
+          <div class="segmented" role="group" aria-labelledby="range-label">
+            <button type="button" data-range="1h" aria-pressed="false">1H</button>
+            <button type="button" data-range="6h" aria-pressed="true">6H</button>
+            <button type="button" data-range="24h" aria-pressed="false">24H</button>
+          </div>
+        </div>
+        <div class="control-group control-grow">
+          <label class="control-label" for="region-filter">REGION</label>
+          <select id="region-filter">
+            <option value="all">All regions</option>
+            <option value="Arctic">Arctic</option>
+            <option value="Atlantic">Atlantic</option>
+            <option value="Pacific">Pacific</option>
+            <option value="Southern">Southern</option>
+          </select>
+        </div>
+        <div class="control-group control-grow">
+          <label class="control-label" for="station-search">STATION</label>
+          <input id="station-search" type="search" placeholder="Filter by name or ID" autocomplete="off">
+        </div>
+        <button class="reset-button" type="button" data-reset>RESET</button>
+      </section>
+
+      <div class="workspace">
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <header class="panel-head">
+            <div>
+              <h2 id="chart-title">Link margin / <span data-chart-station>Tromsø</span></h2>
+              <p class="panel-sub"><span data-chart-id>ARC-01</span> · <span data-chart-window>6-hour window</span> · 1 sample / 5 min</p>
+            </div>
+            <div class="panel-actions">
+              <span class="live-tag"><i aria-hidden="true"></i> LIVE</span>
+              <details class="data-disclosure">
+                <summary>DATA</summary>
+                <div class="data-menu">
+                  <table class="mini-table">
+                    <caption>Link margin samples</caption>
+                    <thead><tr><th scope="col">Time</th><th scope="col">Margin (dB)</th></tr></thead>
+                    <tbody data-chart-table></tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </header>
+          <div class="chart-wrap">
+            <svg class="chart" viewBox="0 0 840 292" role="img" aria-labelledby="chart-svg-title chart-svg-desc" data-chart>
+              <title id="chart-svg-title">Link margin over the selected window</title>
+              <desc id="chart-svg-desc">A line plot of link margin in decibels for the selected ground station. The full data is available in the adjacent data table.</desc>
+            </svg>
+            <div class="chart-readout" aria-hidden="true">
+              <span>T <b data-readout-time>--:--</b></span>
+              <span>MARGIN <b data-readout-value>--.- dB</b></span>
+              <span>THRESHOLD <b>10.0 dB</b></span>
+            </div>
+            <div class="chart-note">
+              <span id="chart-keyboard-hint">FOCUS THE PLOT AND USE ← → TO INSPECT SAMPLES</span>
+              <span data-chart-extent>PEAK --.- / MIN --.- dB</span>
+            </div>
+          </div>
+          <footer class="panel-foot">
+            <span>RANGE 8–16 dB</span>
+            <span>DASHED = 10 dB THRESHOLD</span>
+            <span data-chart-count>72 SAMPLES</span>
+          </footer>
+        </section>
+
+        <section class="panel budget-panel" id="link-budget" aria-labelledby="budget-title">
+          <header class="panel-head">
+            <div>
+              <h2 id="budget-title">Link budget</h2>
+              <p class="panel-sub" data-budget-station>Tromsø / ARC-01</p>
+            </div>
+            <span class="panel-code">CALC-07</span>
+          </header>
+          <div class="budget-body">
+            <div class="budget-hero">
+              <span>MARGIN</span>
+              <strong><span data-budget-margin>14.2</span><small>dB</small></strong>
+              <span class="budget-status" data-budget-status>NOMINAL</span>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="meter-label"><span>THRESHOLD</span><span>0 / 20 dB</span></div>
+              <div class="meter-track">
+                <span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:.4"></span><span style="--on:0"></span><span style="--on:0"></span>
+              </div>
+            </div>
+            <dl class="budget-list">
+              <div><dt>ELEVATION</dt><dd><span data-budget-elevation>38</span>°</dd></div>
+              <div><dt>BITRATE</dt><dd><span data-budget-bitrate>1.24</span> Mbps</dd></div>
+              <div><dt>PACKET LOSS</dt><dd><span data-budget-loss>0.02</span>%</dd></div>
+              <div><dt>LAST PASS</dt><dd data-budget-pass>04:12 UTC</dd></div>
+            </dl>
+            <pre class="budget-ascii" aria-hidden="true">      ANT
+       │
+  ┌────┴────┐   + 32.4 dBm
+  │  PAIR   │   - 18.6 dB
+  └────┬────┘   = 13.8 dB
+       │
+      RX</pre>
+            <p class="budget-note">Budget shown for the selected station. Values are illustrative.</p>
+          </div>
+        </section>
+
+        <section class="panel stations-panel" id="stations" aria-labelledby="stations-title">
+          <header class="panel-head">
+            <div>
+              <h2 id="stations-title">Stations</h2>
+              <p class="panel-sub"><span data-station-count>4</span> visible · sorted by margin</p>
+            </div>
+            <span class="panel-code">SEL / 01</span>
+          </header>
+          <div class="table-scroll">
+            <table class="data-table">
+              <caption class="sr-only">Ground stations with link margin, elevation, packet loss, and throughput</caption>
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="name">STATION</button></th>
+                  <th scope="col">REGION</th>
+                  <th scope="col" class="num" aria-sort="descending"><button class="sort-button" type="button" data-sort="margin">MARGIN</button></th>
+                  <th scope="col" class="num">ELEV.</th>
+                  <th scope="col" class="num">LOSS</th>
+                  <th scope="col" class="num">RATE</th>
+                  <th scope="col">STATE</th>
+                </tr>
+              </thead>
+              <tbody data-station-rows></tbody>
+            </table>
+            <p class="empty-state" data-station-empty hidden>No stations match this filter. Clear the search or choose another region.</p>
+          </div>
+        </section>
+
+        <section class="panel events-panel" id="events" aria-labelledby="events-title">
+          <header class="panel-head">
+            <div>
+              <h2 id="events-title">Event log</h2>
+              <p class="panel-sub">Last 6 hours · newest first</p>
+            </div>
+            <span class="panel-code" data-event-count>02 OPEN</span>
+          </header>
+          <ol class="event-list" data-event-list></ol>
+        </section>
+      </div>
+
+      <footer class="page-foot">
+        <span>MERIDIAN GROUND CONTROL / SPECIMEN S-01</span>
+        <span>ALL TELEMETRY IS SAMPLE DATA</span>
+        <span>ARES / INSTRUMENT</span>
+      </footer>
+    </main>
+  </div>
+  <div class="sr-status" aria-live="polite" data-status></div>
+</body>
+</html>
