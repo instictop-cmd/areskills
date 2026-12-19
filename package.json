@@ -1,0 +1,51 @@
+{
+  "name": "areskills",
+  "version": "0.1.0",
+  "description": "A design skill for AI coding agents: structure, signal, plotter graphics and mechanical motion.",
+  "type": "module",
+  "bin": {
+    "ares": "./bin/ares.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "README.md",
+    "LICENSE",
+    "CREDITS.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 4173 --directory site",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "skill",
+    "design",
+    "ui",
+    "ux",
+    "frontend",
+    "dashboard",
+    "ascii",
+    "claude-code",
+    "codex"
+  ],
+  "author": "Shubham Agrawal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/instictop-cmd/areskills.git"
+  },
+  "homepage": "https://github.com/instictop-cmd/areskills",
+  "bugs": {
+    "url": "https://github.com/instictop-cmd/areskills/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
