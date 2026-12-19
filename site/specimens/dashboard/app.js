@@ -146,6 +146,7 @@ function renderTable() {
     button.addEventListener("click", () => {
       state.selected = button.dataset.select;
       state.chartStation = button.dataset.select;
+      // Keep chart and budget on one station so the page never contradicts itself.
       renderAll();
       announce(`${stations.find((s) => s.id === state.selected).name} selected.`);
     });
@@ -294,8 +295,13 @@ $$("[data-range]").forEach((button) => {
 
 $("#region-filter").addEventListener("change", (event) => {
   state.region = event.target.value;
+  const visible = filtered();
+  if (visible.length && !visible.some((station) => station.id === state.selected)) {
+    state.selected = visible[0].id;
+    state.chartStation = visible[0].id;
+  }
   renderAll();
-  announce(`Region filter: ${state.region}.`);
+  announce(`Region filter: ${state.region}. ${visible.length} stations visible.`);
 });
 
 $("#station-search").addEventListener("input", (event) => {
@@ -356,8 +362,10 @@ themeButton.addEventListener("click", () => {
 /* Clock */
 const clock = () => {
   const now = new Date();
-  const text = `${String(now.getUTCHours()).padStart(2, "0")}:${String(now.getUTCMinutes()).padStart(2, "0")}:${String(now.getUTCSeconds()).padStart(2, "0")} UTC`;
-  $$("[data-clock]").forEach((node) => { node.textContent = node.hasAttribute("data-clock") && node.textContent.includes(":") && node.textContent.length < 10 ? `${text.slice(0, 5)} UTC` : text; });
+  const time = `${String(now.getUTCHours()).padStart(2, "0")}:${String(now.getUTCMinutes()).padStart(2, "0")}:${String(now.getUTCSeconds()).padStart(2, "0")}`;
+  $$("[data-clock]").forEach((node) => {
+    node.textContent = node.dataset.clock === "short" ? `${time.slice(0, 5)} UTC` : `${time} UTC`;
+  });
 };
 clock();
 setInterval(clock, 1000);
