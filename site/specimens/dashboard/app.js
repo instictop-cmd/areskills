@@ -78,11 +78,11 @@ const filtered = () =>
     });
 
 function selectedStation() {
-  return stations.find((station) => station.id === state.selected) ?? stations[0];
+  return stations.find((station) => station.id === state.selected) ?? filtered()[0] ?? stations[0];
 }
 
 function chartStation() {
-  return stations.find((station) => station.id === state.chartStation) ?? selectedStation();
+  return stations.find((station) => station.id === state.chartStation) ?? filtered()[0] ?? selectedStation();
 }
 
 function announce(message) {
@@ -190,9 +190,15 @@ function renderChart() {
   const threshold = y(10);
   const event = `<line class="event-line" x1="${x(Math.round(values.length * 0.72))}" x2="${x(Math.round(values.length * 0.72))}" y1="${pad.top}" y2="${height - pad.bottom}"/><circle class="event-mark" cx="${x(Math.round(values.length * 0.72))}" cy="${pad.top + 4}" r="2.5"/>${narrow ? "" : `<text class="event-label" x="${x(Math.round(values.length * 0.72)) + 6}" y="${pad.top + 7}">RAIN FADE</text>`}`;
 
-  svg.innerHTML = `
-    <title id="chart-svg-title">Link margin for ${station.name}</title>
-    <desc id="chart-svg-desc">A line plot of link margin in decibels for ${station.name}. Use the arrow keys to inspect samples. The full data is in the adjacent data table.</desc>
+  const title = svg.querySelector("#chart-svg-title") ?? document.createElementNS("http://www.w3.org/2000/svg", "title");
+  title.id = "chart-svg-title";
+  title.textContent = `Link margin for ${station.name}`;
+  const desc = svg.querySelector("#chart-svg-desc") ?? document.createElementNS("http://www.w3.org/2000/svg", "desc");
+  desc.id = "chart-svg-desc";
+  desc.textContent = `A line plot of link margin in decibels for ${station.name}. Use the arrow keys to inspect samples. The full data is in the adjacent data table.`;
+
+  const drawing = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  drawing.innerHTML = `
     <g>${grid}</g>
     <line class="axis-line" x1="${pad.left}" x2="${width - pad.right}" y1="${height - pad.bottom}" y2="${height - pad.bottom}"/>
     <line class="axis-line" x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${height - pad.bottom}"/>
@@ -203,6 +209,7 @@ function renderChart() {
     <line class="crosshair" x1="0" x2="0" y1="${pad.top}" y2="${height - pad.bottom}"/>
     <circle class="crosshair-dot" cx="0" cy="0" r="3"/>
     <g>${ticks}</g>`;
+  svg.replaceChildren(title, desc, drawing);
 
   $("[data-chart-station]").textContent = station.name;
   $("[data-chart-id]").textContent = station.id;
@@ -320,6 +327,9 @@ $("#region-filter").addEventListener("change", (event) => {
   if (visible.length && !visible.some((station) => station.id === state.selected)) {
     state.selected = visible[0].id;
     state.chartStation = visible[0].id;
+  } else if (!visible.length) {
+    state.selected = null;
+    state.chartStation = null;
   }
   renderAll();
   announce(`Region filter: ${state.region}. ${visible.length} stations visible.`);
@@ -332,6 +342,9 @@ $("#station-search").addEventListener("input", (event) => {
   if (visible.length && !visible.some((station) => station.id === state.selected)) {
     state.selected = visible[0].id;
     state.chartStation = visible[0].id;
+  } else if (!visible.length) {
+    state.selected = null;
+    state.chartStation = null;
   }
   renderTable();
   renderSummary();
@@ -408,18 +421,28 @@ const clock = () => {
 clock();
 
 const railLinks = $$(".rail-nav a");
-if ("IntersectionObserver" in window) {
-  const sections = railLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    railLinks.forEach((link) => {
-      if (link.getAttribute("href") === `#${visible.target.id}`) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.4] });
-  sections.forEach((section) => observer.observe(section));
+const railSections = railLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+function trackRail() {
+  if (!railSections.length) return;
+  const line = 96;
+  let active = railSections[0];
+  for (const section of railSections) {
+    const top = section.getBoundingClientRect().top;
+    if (top <= line) active = section;
+    else break;
+  }
+  railLinks.forEach((link) => {
+    if (link.getAttribute("href") === `#${active.id}`) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
 }
+
+window.addEventListener("scroll", trackRail, { passive: true });
+window.addEventListener("resize", trackRail);
+trackRail();
 
 bindChartOnce();
 renderAll();

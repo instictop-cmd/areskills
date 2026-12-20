@@ -1458,6 +1458,10 @@ ol {
 /* ── Specimen links ─────────────────────────────────────────── */
 
 .specimen-name a { text-decoration: none; border-bottom: 1px solid transparent; }
+.specimen-name a::after { content: ""; position: absolute; inset: 0; }
+.specimen-list li { position: relative; }
+.specimen-list li:hover { background: var(--surface); }
+.specimen-list li:hover .specimen-name a { border-bottom-color: var(--ink); }
 .specimen-name a:hover { border-bottom-color: var(--ink); }
 
 /* ── Recipe Lab ─────────────────────────────────────────────── */
@@ -1509,6 +1513,8 @@ ol {
   accent-color: var(--signal);
 }
 .lab-sliders input::-webkit-slider-runnable-track { height: 2px; background: var(--rule-strong); }
+.lab-sliders input::-moz-range-track { height: 2px; background: var(--rule-strong); }
+.lab-sliders input::-moz-range-thumb { width: 12px; height: 18px; border: 1px solid var(--ink); border-radius: 0; background: var(--ink); }
 .lab-sliders input::-webkit-slider-thumb {
   appearance: none;
   width: 12px;
@@ -1597,6 +1603,8 @@ ol {
 }
 
 @media (max-width: 600px) {
+  .lab-options button,
+  .lab-signals button { min-height: 44px; }
   .lab-signals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-page { min-height: 0; }
   .lab-preview[data-expression="poster"] .lab-headline { font-size: clamp(42px, 15vw, 64px); }

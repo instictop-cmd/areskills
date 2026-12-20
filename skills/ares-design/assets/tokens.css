@@ -38,7 +38,7 @@
  * declared, as long as color-scheme is set by data-theme on the same or an
  * ancestor element. Each pair is validated for at least 4.5:1 on its canvas.
  */
-:root { --signal: light-dark(#ff5a36, #b92a0b); }
+:root { --signal: light-dark(#b92a0b, #ff5a36); }
 
 [data-signal="vermilion"] { --signal: light-dark(#b92a0b, #ff5a36); }
 [data-signal="cobalt"]    { --signal: light-dark(#2044c2, #6b8aff); }
@@ -53,6 +53,7 @@
 [data-signal] {
   --signal-ink: light-dark(#f2efe5, #080807);
   --signal-soft: color-mix(in srgb, var(--signal) 13%, transparent);
+  --signal-line: color-mix(in srgb, var(--signal) 45%, transparent);
   --focus: var(--signal);
   --selection: color-mix(in srgb, var(--signal) 30%, transparent);
 }
@@ -74,7 +75,7 @@
   --ink-muted: #b0aea2;
   --ink-dim: #858378;
   --ink-faint: #858378;
-  --rule-strong: #626057;
+  --rule-strong: #6b6960;
 
   --rule: #262622;
   --rule-dashed: #2e2e29;
@@ -105,7 +106,7 @@
   --ink-faint: #5d5b53;
 
   --rule: #d8d3c5;
-  --rule-strong: #b8b2a2;
+  --rule-strong: #8c8676;
   --rule-dashed: #ccc6b7;
 
 
