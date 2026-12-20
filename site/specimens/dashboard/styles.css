@@ -583,6 +583,7 @@ input[type="search"]::placeholder { color: var(--ink-faint); }
 }
 
 .data-table th[aria-sort] { color: var(--ink); }
+.data-table th[aria-sort="none"] .sort-button::after { content: " ↕"; color: var(--ink-faint); }
 .data-table th[aria-sort="descending"] .sort-button::after { content: " ↓"; color: var(--signal); }
 .data-table th[aria-sort="ascending"] .sort-button::after { content: " ↑"; color: var(--signal); }
 

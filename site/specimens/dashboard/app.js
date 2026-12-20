@@ -230,7 +230,6 @@ function renderChart() {
   chartView = { svg, values, x, y, crosshair, dot, readoutTime, readoutValue, pad, width, innerW };
 
   svg.setAttribute("role", "group");
-  svg.setAttribute("aria-label", `Interactive link margin plot for ${station.name}`);
   svg.setAttribute("tabindex", "0");
   svg.setAttribute("aria-describedby", "chart-keyboard-hint chart-svg-desc");
 
