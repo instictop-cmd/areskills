@@ -396,6 +396,14 @@ ol {
   margin-top: 36px;
 }
 
+.install-note {
+  flex-basis: 100%;
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
 .install-command {
   display: inline-flex;
   align-items: center;
