@@ -40,7 +40,12 @@ modify your home directory from an npm postinstall hook.
 npx areskills init --project                 # install into this repo
 npx areskills init --agent claude,codex      # choose targets
 npx areskills init --path .agents/skills     # explicit skills directory
-npx areskills check ./index.html             # audit a page
+npx areskills init --dry-run                 # show what would be installed
+npx areskills init --yes                    # skip prompts and use detected defaults
+npx areskills init --force                  # replace an existing install (keeps a backup)
+npx areskills check ./index.html            # audit a page
+npx areskills check ./site --json            # machine-readable report
+npx areskills check ./site --quiet           # only print failures
 ```
 
 `init` is idempotent, records the installed version, and refuses to overwrite a

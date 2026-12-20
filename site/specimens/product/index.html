@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-theme="bone" data-signal="cobalt" data-motion="mechanical">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sable: a self-hosted observability notebook that turns raw logs into answers you can keep. An ARES specimen.">
+  <title>Sable — observability that remembers why</title>
+  <link rel="preload" href="../../assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav-brand" href="../../index.html" aria-label="ARES showcase home">
+      <span class="nav-mark" aria-hidden="true"></span>
+      <span class="nav-word">SABLE</span>
+      <span class="nav-meta">OBSERVABILITY NOTEBOOK</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#docs">Docs</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="sample-tag">SAMPLE PRODUCT</span>
+      <a class="nav-cta" href="#start">Start a notebook <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="opening" id="product" aria-labelledby="opening-title">
+      <div class="opening-copy">
+        <p class="kicker"><span aria-hidden="true">[01]</span> SELF-HOSTED OBSERVABILITY</p>
+        <h1 id="opening-title">
+          Your logs can
+          <span class="opening-serif">explain themselves.</span>
+        </h1>
+        <p class="opening-lede">
+          Sable turns raw events into a working notebook: every investigation keeps
+          its queries, context and conclusion together, so the next person starts
+          from the answer instead of the beginning.
+        </p>
+        <div class="opening-actions" id="start">
+          <a class="button button-primary" href="#how">Open the demo notebook <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="#pricing">See pricing</a>
+        </div>
+        <p class="opening-note"><span class="signal-dot" aria-hidden="true"></span> Runs on your machine. Your data stays in your notebook.</p>
+      </div>
+
+      <figure class="notebook" aria-labelledby="notebook-caption">
+        <div class="notebook-head">
+          <span>NOTEBOOK / 019</span>
+          <span class="notebook-state"><i aria-hidden="true"></i> OPEN</span>
+        </div>
+        <div class="notebook-title">
+          <span class="notebook-id">INV-019</span>
+          <h2 id="notebook-caption">Checkout latency after deploy 4.12</h2>
+          <p>Started 04:12 UTC · owner mira · 6 entries</p>
+        </div>
+        <ol class="notebook-entries">
+          <li>
+            <span class="entry-time">04:12</span>
+            <div><span class="entry-kind">QUESTION</span><p>p95 jumped from 240ms to 1.8s at 04:07. Did 4.12 change the payment path?</p></div>
+          </li>
+          <li>
+            <span class="entry-time">04:18</span>
+            <div><span class="entry-kind">QUERY</span><pre>service:checkout AND deploy:4.12
+| stats p95(duration) by route</pre></div>
+          </li>
+          <li>
+            <span class="entry-time">04:21</span>
+            <div><span class="entry-kind">EVIDENCE</span><p>Only <code>/pay/authorize</code> regressed. 94% of the added latency is a retry loop against the token service.</p></div>
+          </li>
+          <li>
+            <span class="entry-time">04:26</span>
+            <div><span class="entry-kind entry-kind-answer">CONCLUSION</span><p>Token cache key lost its tenant prefix in 4.12. Roll back or patch the key. Linked to <a href="#how">runbook 07</a>.</p></div>
+          </li>
+        </ol>
+        <div class="notebook-foot">
+          <span>6 ENTRIES / 3 SOURCES</span>
+          <span>KEPT FOR THE NEXT PERSON</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="marquee" aria-label="What Sable connects">
+      <span>LOGS</span><i aria-hidden="true">+</i><span>METRICS</span><i aria-hidden="true">+</i><span>TRACES</span><i aria-hidden="true">+</i><span>THE REASONING</span><i aria-hidden="true">=</i><span class="marquee-signal">A NOTEBOOK</span>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <header class="section-head">
+        <p class="section-index">02 / HOW IT WORKS</p>
+        <h2 id="how-title">Investigate once.<br><span class="serif">Keep the answer.</span></h2>
+        <p class="section-note">A notebook is the unit of work, not a chat transcript or a dashboard you have to reconstruct tomorrow.</p>
+      </header>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-index">01</span>
+          <div class="step-body">
+            <h3>Ask in the open</h3>
+            <p>Start with a question and a time range. Sable attaches the services, deploys and alerts that were live at that moment.</p>
+          </div>
+          <div class="step-viz step-viz-question" aria-hidden="true"><span>p95 ↑ 7.5×</span><span>deploy 4.12</span><span>04:07 → 04:12</span></div>
+        </li>
+        <li class="step">
+          <span class="step-index">02</span>
+          <div class="step-body">
+            <h3>Keep the evidence</h3>
+            <p>Queries, charts and log excerpts stay attached to the entry that used them. Nothing important lives only in a screenshot.</p>
+          </div>
+          <div class="step-viz step-viz-bars" aria-hidden="true">
+            <span style="--w:18%"></span><span style="--w:31%"></span><span style="--w:26%"></span><span style="--w:74%"></span><span style="--w:92%"></span>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-index">03</span>
+          <div class="step-body">
+            <h3>Write the conclusion</h3>
+            <p>One line that says what happened and what to do. Link a runbook, an issue, or the next notebook.</p>
+          </div>
+          <div class="step-viz step-viz-answer" aria-hidden="true"><span>ANSWER</span><strong>cache key lost tenant prefix</strong><span>→ runbook 07</span></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="evidence" aria-labelledby="evidence-title">
+      <header class="section-head section-head-split">
+        <div>
+          <p class="section-index">03 / EVIDENCE</p>
+          <h2 id="evidence-title">Built for the hour<br><span class="serif">after the alert.</span></h2>
+        </div>
+        <p class="section-note">Not another wall of charts. The surfaces an on-call engineer actually needs, arranged around the investigation.</p>
+      </header>
+      <div class="evidence-grid">
+        <article class="evidence-card evidence-card-wide">
+          <header><span>RETENTION</span><span>LOCAL FIRST</span></header>
+          <p class="evidence-big">30<span>days of raw events, kept on your disk</span></p>
+          <p class="evidence-copy">Notebooks outlive the data window. Conclusions, queries and links persist after the underlying samples roll off, so institutional memory doesn't depend on retention budget.</p>
+        </article>
+        <article class="evidence-card">
+          <header><span>SOURCES</span><span>12</span></header>
+          <p class="evidence-big">Any<span>thing that speaks OTLP or SQL</span></p>
+          <p class="evidence-copy">Attach logs, metrics, traces, Postgres, or a plain file. One notebook can cite all of them.</p>
+        </article>
+        <article class="evidence-card">
+          <header><span>ACCESS</span><span>TEAM</span></header>
+          <p class="evidence-big">Readable<span>by the next person</span></p>
+          <p class="evidence-copy">Every entry has an author, a time, and the context it was written in. No mystery dashboards.</p>
+        </article>
+        <article class="evidence-card evidence-card-wide">
+          <header><span>SEARCH</span><span>FTS + EMBEDDINGS</span></header>
+          <p class="evidence-big">Find the <em>why</em><span>not just the error string</span></p>
+          <p class="evidence-copy">Search across questions, queries, and conclusions. "That thing about the token cache" is a valid query.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <header class="section-head">
+        <p class="section-index">04 / PRICING</p>
+        <h2 id="pricing-title">Pay for the team.<br><span class="serif">Not the events.</span></h2>
+        <p class="section-note">Self-hosted by default. The hosted tier exists for teams that don't want to run it.</p>
+      </header>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3>Local</h3>
+          <p class="price">$0</p>
+          <p class="price-terms">forever / your hardware</p>
+          <ul><li>Unlimited notebooks</li><li>Single user</li><li>Community support</li><li>Optional sync via git</li></ul>
+          <a class="button button-line" href="#start">Install locally</a>
+        </article>
+        <article class="price-card price-card-featured">
+          <div class="price-flag">RECOMMENDED</div>
+          <h3>Team</h3>
+          <p class="price">$18<small>/ seat / month</small></p>
+          <p class="price-terms">billed yearly / 14-day trial</p>
+          <ul><li>Hosted or self-hosted</li><li>Shared notebooks and search</li><li>SSO and audit log</li><li>Email support</li></ul>
+          <a class="button button-primary" href="#start">Start a trial</a>
+        </article>
+        <article class="price-card">
+          <h3>Enterprise</h3>
+          <p class="price">Talk</p>
+          <p class="price-terms">annual / your terms</p>
+          <ul><li>Air-gapped install</li><li>Custom retention</li><li>Priority support</li><li>Security review</li></ul>
+          <a class="button button-line" href="#start">Contact</a>
+        </article>
+      </div>
+      <p class="price-note">Prices are illustrative sample content for this specimen.</p>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <p class="section-index">05 / START</p>
+      <h2 id="closing-title">The next incident starts<br><span class="serif">from a better place.</span></h2>
+      <div class="closing-actions">
+        <div class="install-command"><span aria-hidden="true">$</span><code>brew install sable</code><button type="button" data-copy="brew install sable" aria-label="Copy install command"><span data-copy-label>COPY</span></button></div>
+        <a class="quiet-link" href="#docs" id="docs">Read the docs <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <span class="footer-word">SABLE</span>
+      <div class="footer-cols">
+        <div><span>PRODUCT</span><a href="#product">Overview</a><a href="#pricing">Pricing</a><a href="#docs">Docs</a></div>
+        <div><span>PROJECT</span><a href="../../index.html">ARES specimen</a><a href="https://github.com/instictop-cmd/areskills">Source</a></div>
+        <div><span>NOTE</span><span class="footer-note">Fictional product. No real service, price, or customer is implied.</span></div>
+      </div>
+    </div>
+    <div class="footer-base"><span>© 2026 SABLE (SPECIMEN)</span><span>ARES / EDITORIAL</span><span>NO TRACKERS / NO OUTSIDE REQUESTS</span></div>
+  </footer>
+  <div class="sr-status" aria-live="polite" data-copy-status></div>
+</body>
+</html>

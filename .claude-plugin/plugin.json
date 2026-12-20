@@ -1,0 +1,13 @@
+{
+  "name": "areskills",
+  "version": "0.1.0",
+  "description": "ARES design skill: structure, signal, plotter graphics, and mechanical motion for AI coding agents.",
+  "author": {
+    "name": "Shubham Agrawal",
+    "url": "https://github.com/instictop-cmd"
+  },
+  "homepage": "https://github.com/instictop-cmd/areskills",
+  "repository": "https://github.com/instictop-cmd/areskills",
+  "license": "MIT",
+  "keywords": ["design", "ui", "ux", "agent-skill", "plotter", "ascii"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "areskills",
+  "owner": {
+    "name": "Shubham Agrawal",
+    "url": "https://github.com/instictop-cmd"
+  },
+  "plugins": [
+    {
+      "name": "areskills",
+      "source": "./",
+      "description": "ARES design skill: structure, signal, plotter graphics, and mechanical motion."
+    }
+  ]
+}
