@@ -505,7 +505,8 @@ ol {
 }
 
 .hero .plotter-ascii {
-  font-size: clamp(8px, 0.86vw, 12px);
+  /* Size to the plotter stage, not the viewport. */
+  font-size: clamp(8px, 2.05cqw, 11px);
 }
 
 .hero .plotter-stage {
@@ -555,6 +556,7 @@ ol {
 }
 
 .plotter-stage {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1276,6 +1278,7 @@ ol {
     overflow-x: auto;
     margin-left: 0;
     padding-bottom: 2px;
+    mask-image: linear-gradient(to right, #000 90%, transparent);
   }
 
   .site-nav a {

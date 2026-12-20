@@ -35,8 +35,8 @@ function draw() {
   const boiler = rooms[2];
   const level = document.querySelector("[data-level]");
   const peak = document.querySelector("[data-peak]");
-  if (level) level.textContent = `${(20 * Math.log10(boiler.level)).toFixed(1)} dB`;
-  if (peak) peak.textContent = `${(20 * Math.log10(boiler.peak)).toFixed(1)} dB`;
+  if (level) level.textContent = `${(20 * Math.log10(boiler.level)).toFixed(1).replace("-", "\u2212")} dB`;
+  if (peak) peak.textContent = `${(20 * Math.log10(boiler.peak)).toFixed(1).replace("-", "\u2212")} dB`;
 }
 
 draw();

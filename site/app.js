@@ -6,8 +6,6 @@ const root = document.documentElement;
 
 /* ── Plotter field ─────────────────────────────────────────────── */
 
-const PLOT_COLS = 52;
-
 function rawValueAt(x) {
   return (
     0.46 +
@@ -17,8 +15,15 @@ function rawValueAt(x) {
   );
 }
 
-const plotValues = Array.from({ length: PLOT_COLS }, (_, i) => Math.max(0.05, Math.min(0.95, rawValueAt(i))));
-const plotPeak = plotValues.indexOf(Math.max(...plotValues));
+let plotValues = [];
+let plotPeak = 0;
+let plotCols = 0;
+
+function columnCount() {
+  const stage = document.querySelector(".plotter-stage");
+  const width = stage ? stage.clientWidth : 500;
+  return width < 300 ? 38 : width < 360 ? 44 : 52;
+}
 
 function valueAt(x) {
   return plotValues[x] ?? 0;
@@ -28,7 +33,12 @@ function plotterField() {
   const target = document.querySelector("[data-plotter]");
   if (!target) return;
 
-  const cols = PLOT_COLS;
+  const cols = columnCount();
+  plotCols = cols;
+  const source = Array.from({ length: 52 }, (_, i) => Math.max(0.05, Math.min(0.95, rawValueAt(i))));
+  plotValues = Array.from({ length: cols }, (_, i) => source[Math.round((i / (cols - 1)) * (source.length - 1))]);
+  plotPeak = plotValues.indexOf(Math.max(...plotValues));
+
   const rows = 26;
   const peak = plotPeak;
   const cells = Array.from({ length: rows }, () => Array(cols).fill(" "));
@@ -244,13 +254,26 @@ function pipelinePlate() {
 
 paintSwatches();
 pipelinePlate();
-const peakValue = valueAt(plotPeak);
-const plotX = document.querySelector("[data-plot-x]");
-const plotY = document.querySelector("[data-plot-y]");
-if (plotX) plotX.textContent = String(plotPeak);
-if (plotY) plotY.textContent = peakValue.toFixed(2);
+function updatePlotReadout() {
+  const plotX = document.querySelector("[data-plot-x]");
+  const plotY = document.querySelector("[data-plot-y]");
+  if (plotX) plotX.textContent = String(plotPeak);
+  if (plotY) plotY.textContent = valueAt(plotPeak).toFixed(2);
+}
 
 plotterField();
+updatePlotReadout();
+
+if ("ResizeObserver" in window) {
+  let lastCols = plotCols;
+  new ResizeObserver(() => {
+    const next = columnCount();
+    if (next === lastCols) return;
+    lastCols = next;
+    plotterField();
+    updatePlotReadout();
+  }).observe(document.querySelector(".plotter-stage"));
+}
 
 /* ── Recipe Lab ───────────────────────────────────────────────── */
 
