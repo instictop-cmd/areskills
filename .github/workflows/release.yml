@@ -18,13 +18,26 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
       - name: Verify the tag matches package.json
+        id: version
         run: |
-          expected="v$(node -p "require('./package.json').version")"
-          if [ "$expected" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match $expected" >&2
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match v$version" >&2
             exit 1
           fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - run: npm test
-      - run: npm publish --access public --provenance
+      - name: Skip when this version is already on npm
+        id: published
+        run: |
+          if npm view "areskills@${{ steps.version.outputs.version }}" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "areskills@${{ steps.version.outputs.version }} is already published; skipping."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish
+        if: steps.published.outputs.exists == 'false'
+        run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

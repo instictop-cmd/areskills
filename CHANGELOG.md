@@ -4,7 +4,7 @@ All notable changes are recorded here. The format follows Keep a Changelog, and 
 
 ## [0.1.0] - 2026-12-20
 
-Release candidate. The source is public; the npm release is pending.
+First public release.
 
 ### Added
 
@@ -19,5 +19,5 @@ Release candidate. The source is public; the npm release is pending.
 
 ### Notes
 
-- The repository is public; the npm package is pending its first publish.
+- The repository is public and `areskills@0.1.0` is published on npm.
 - Fonts are third-party works under the SIL OFL 1.1.

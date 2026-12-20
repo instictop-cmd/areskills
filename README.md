@@ -6,9 +6,8 @@ ARES is a design skill and toolkit for AI coding agents. It gives agents a point
 of view: strict structure, one signal colour, a plotter-inspired graphic language,
 and motion that behaves like a mechanism instead of a decoration.
 
-> Status: public source, release candidate. The skill, CLI, and specimen gallery
-> are built and verified locally. The first npm release is being published; until
-> it lands, install from this repository with the plugin or clone commands below.
+> Status: **v0.1.0 is published on npm** and the source is public. The skill, CLI,
+> and six-specimen gallery are built and verified locally.
 
 ## What it is
 
@@ -35,8 +34,7 @@ From npm:
 npx areskills init
 ```
 
-If npm returns a 404 (the first release has not landed yet), install the plugin
-from this repository:
+Claude Code can also install the plugin from this repository:
 
 ```sh
 /plugin marketplace add instictop-cmd/areskills

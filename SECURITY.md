@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-ARES is pre-release. Only the latest released version receives fixes.
+ARES is at 0.1.x. Only the latest released version receives fixes.
 
 ## Reporting
 
