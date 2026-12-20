@@ -6,22 +6,31 @@ const root = document.documentElement;
 
 /* ── Plotter field ─────────────────────────────────────────────── */
 
-function valueAt(x) {
-  const v =
+const PLOT_COLS = 52;
+
+function rawValueAt(x) {
+  return (
     0.46 +
     0.22 * Math.sin(x / 6.8) +
     0.14 * Math.sin((x + 3) / 3.1) +
-    0.08 * Math.cos(x / 11.5);
-  return Math.min(x === 34 ? 0.86 : 0.83, Math.max(0.05, v));
+    0.08 * Math.cos(x / 11.5)
+  );
+}
+
+const plotValues = Array.from({ length: PLOT_COLS }, (_, i) => Math.max(0.05, Math.min(0.95, rawValueAt(i))));
+const plotPeak = plotValues.indexOf(Math.max(...plotValues));
+
+function valueAt(x) {
+  return plotValues[x] ?? 0;
 }
 
 function plotterField() {
   const target = document.querySelector("[data-plotter]");
   if (!target) return;
 
-  const cols = 52;
+  const cols = PLOT_COLS;
   const rows = 26;
-  const peak = 34;
+  const peak = plotPeak;
   const cells = Array.from({ length: rows }, () => Array(cols).fill(" "));
   const kinds = Array.from({ length: rows }, () => Array(cols).fill(""));
   const yOf = (value) => Math.round((1 - value) * (rows - 1));
@@ -194,4 +203,10 @@ if (copyButton) {
 }
 
 paintSwatches();
+const peakValue = valueAt(plotPeak);
+const plotX = document.querySelector("[data-plot-x]");
+const plotY = document.querySelector("[data-plot-y]");
+if (plotX) plotX.textContent = String(plotPeak);
+if (plotY) plotY.textContent = peakValue.toFixed(2);
+
 plotterField();
