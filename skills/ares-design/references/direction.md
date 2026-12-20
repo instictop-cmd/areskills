@@ -53,9 +53,9 @@ Blends are allowed. Name the dominant expression and the supporting one, for exa
 
 ## The dials
 
-- **Density 1-10:** how much information per screen. Low is gallery; high is control room. Raise density by improving structure, not by shrinking type below legibility.
-- **Variance 1-10:** how far the composition departs from a centred, even grid. Low is ordered; high is asymmetric and edge-anchored.
-- **Plotter 0-10:** how much graphic measurement appears. 0 is pure type and plane; 4 is one purposeful device; 8 is an instrument-heavy surface. Above 6, remove something else.
+- **Density 1-10:** how much information per screen. Anchors: 1 = one statement per viewport; 4 = editorial spread; 6 = product page; 8 = operations console; 10 = trading terminal. Raise density by improving structure, not by shrinking type below legibility.
+- **Variance 1-10:** how far the composition departs from a centred, even grid. Anchors: 1 = strict table/archive; 3 = dashboard; 5 = editorial page; 7 = poster-led landing page; 10 = one legible asymmetry per section. Above 7, the page must still scan in order.
+- **Plotter 0-10:** how much graphic measurement appears. Anchors: 0 = pure type and plane; 2 = one ruler or coordinate mark; 4 = one purposeful device; 6 = a graphic-led hero; 8 = instrument-heavy surface; 10 = the graphic is the page. Above 6, remove something else.
 - **Motion still | mechanical | directed:** see `motion.md`. Mechanical is the default and is usually enough.
 
 ## Mode and signal
