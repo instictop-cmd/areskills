@@ -191,6 +191,7 @@ function renderChart() {
   const event = `<line class="event-line" x1="${x(Math.round(values.length * 0.72))}" x2="${x(Math.round(values.length * 0.72))}" y1="${pad.top}" y2="${height - pad.bottom}"/><circle class="event-mark" cx="${x(Math.round(values.length * 0.72))}" cy="${pad.top + 4}" r="2.5"/>${narrow ? "" : `<text class="event-label" x="${x(Math.round(values.length * 0.72)) + 6}" y="${pad.top + 7}">RAIN FADE</text>`}`;
 
   svg.innerHTML = `
+    <title id="chart-svg-title">Link margin for ${station.name}</title>
     <desc id="chart-svg-desc">A line plot of link margin in decibels for ${station.name}. Use the arrow keys to inspect samples. The full data is in the adjacent data table.</desc>
     <g>${grid}</g>
     <line class="axis-line" x1="${pad.left}" x2="${width - pad.right}" y1="${height - pad.bottom}" y2="${height - pad.bottom}"/>

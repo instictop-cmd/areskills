@@ -95,7 +95,12 @@ function checkHtml(file, text, findings) {
     const tag = match[0];
     if (/\btype\s*=\s*["'](?:hidden|submit|button|reset|image)["']/i.test(tag)) continue;
     const id = tag.match(/\bid\s*=\s*["']([^"']+)["']/i)?.[1];
-    const labelled = /\baria-label(?:ledby)?\s*=/i.test(tag) || (id && new RegExp(`<label\\b[^>]*\\bfor\\s*=\\s*["']${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["']`, "i").test(text));
+    const before = text.slice(0, match.index);
+    const wrapped = /<label\b[^>]*>(?:(?!<\/label>)[\s\S])*$/i.test(before) && text.slice(match.index).includes("</label>");
+    const labelled =
+      /\baria-label(?:ledby)?\s*=/i.test(tag) ||
+      wrapped ||
+      (id && new RegExp(`<label\\b[^>]*\\bfor\\s*=\\s*["']${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["']`, "i").test(text));
     if (!labelled) add(findings, file, text, match.index, "warn", "input-label", "Input has no visible label or accessible name.");
   }
 
@@ -119,8 +124,9 @@ function checkHtml(file, text, findings) {
 }
 
 function checkCss(file, text, findings) {
+  const reducedMotion = /prefers-reduced-motion/i.test(text);
   for (const match of text.matchAll(/animation(?:-iteration-count)?\s*:[^;]*(?:infinite|\b\d{2,}\b)/gi)) {
-    add(findings, file, text, match.index, "warn", "animation-loop", "Long or infinite animation; confirm it is essential and honours reduced motion.");
+    add(findings, file, text, match.index, reducedMotion ? "info" : "warn", "animation-loop", reducedMotion ? "Infinite animation, but this stylesheet handles reduced motion." : "Long or infinite animation; add a reduced-motion fallback or make it essential.");
   }
   for (const match of text.matchAll(/transition\s*:\s*all\b/gi)) {
     add(findings, file, text, match.index, "warn", "transition-all", "Animate specific properties instead of \"all\".");
@@ -157,6 +163,7 @@ export async function check(argv) {
     files: files.length,
     fail: findings.filter((f) => f.severity === "fail").length,
     warn: findings.filter((f) => f.severity === "warn").length,
+    info: findings.filter((f) => f.severity === "info").length,
   };
 
   if (options.json) {
@@ -177,7 +184,7 @@ export async function check(argv) {
         console.log(`  ${finding.severity.toUpperCase().padEnd(4)} ${String(finding.line).padStart(4)}  ${finding.message} [${finding.rule}]`);
       }
     }
-    console.log(`\n${summary.fail} fail / ${summary.warn} warn / ${summary.files} files${summary.fail ? "" : " — no objective failures"}`);
+    console.log(`\n${summary.fail} fail / ${summary.warn} warn / ${summary.info} info / ${summary.files} files${summary.fail ? "" : " — no objective failures"}`);
   }
 
   return summary.fail ? 1 : 0;

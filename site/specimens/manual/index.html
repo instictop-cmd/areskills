@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="bone" data-signal="clay" data-motion="mechanical">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The ARES field manual: a working documentation specimen for direction, colour, type, plotter graphics, motion, and review.">
+  <title>ARES field manual</title>
+  <link rel="preload" href="../../assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/martian-mono-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="manual-top">
+    <a class="manual-brand" href="../../index.html"><span aria-hidden="true">A+</span> ARES / FIELD MANUAL</a>
+    <span class="manual-version">v0.1 / INDEX</span>
+    <button class="manual-theme" type="button" data-theme-toggle aria-pressed="true"><span aria-hidden="true">[ ]</span> <span data-theme-label>Carbon mode</span></button>
+  </header>
+
+  <div class="manual-shell">
+    <aside class="manual-toc" aria-label="Contents">
+      <p class="toc-title">CONTENTS</p>
+      <nav aria-label="Manual sections">
+        <a href="#direction">01 / Direction</a>
+        <a href="#colour">02 / Colour</a>
+        <a href="#type">03 / Type</a>
+        <a href="#plotter">04 / Plotter</a>
+        <a href="#motion">05 / Motion</a>
+        <a href="#review">06 / Review</a>
+      </nav>
+      <div class="toc-foot">
+        <span>READING TIME</span><span>12 MIN</span>
+        <span>STATUS</span><span>WORKING DRAFT</span>
+        <span>MODE</span><span data-mode-label>BONE</span>
+      </div>
+    </aside>
+
+    <main class="manual-main" id="main">
+      <article class="manual-article">
+        <header class="manual-opening">
+          <p class="manual-kicker">ARES / FIELD MANUAL / ED. 01</p>
+          <h1>How to make an interface<br>with a <span class="manual-serif">point of view.</span></h1>
+          <p class="manual-lede">Structure is the composition. Signal is the surprise. Motion is mechanical. This manual is the working summary of the system, written to be read in order but useful at any section.</p>
+          <dl class="manual-facts">
+            <div><dt>EXPRESSIONS</dt><dd>04</dd></div>
+            <div><dt>SIGNALS</dt><dd>08</dd></div>
+            <div><dt>MODES</dt><dd>02</dd></div>
+            <div><dt>MOTION</dt><dd>03 LEVELS</dd></div>
+          </dl>
+        </header>
+
+        <section id="direction" class="manual-section" aria-labelledby="direction-title">
+          <header class="section-head"><span class="section-num">01</span><h2 id="direction-title">Direction</h2><span class="section-meta">WRITE IT BEFORE YOU BUILD</span></header>
+          <p>Every page starts with a thesis, not a moodboard. Name the one thing a visitor should understand, the evidence that makes it credible, and the action that follows. If the thesis could describe any product, it is not a thesis yet.</p>
+          <div class="manual-callout">
+            <span class="callout-key">CHECK</span>
+            <p>Swap the logo for a competitor's. Does the page still make sense? If yes, the design is not specific enough.</p>
+          </div>
+          <h3>The four expressions</h3>
+          <div class="manual-table-wrap">
+            <table class="manual-table">
+              <caption>Expressions and their defaults</caption>
+              <thead><tr><th scope="col">Expression</th><th scope="col">Density</th><th scope="col">Variance</th><th scope="col">Best for</th></tr></thead>
+              <tbody>
+                <tr><td>Editorial</td><td>3</td><td>7</td><td>Portfolios, launches, stories</td></tr>
+                <tr><td>Instrument</td><td>7</td><td>3</td><td>Dashboards, tools, operations</td></tr>
+                <tr><td>Poster</td><td>2</td><td>8</td><td>Events, campaigns, drops</td></tr>
+                <tr><td>Index</td><td>5</td><td>2</td><td>Docs, archives, catalogues</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="colour" class="manual-section" aria-labelledby="colour-title">
+          <header class="section-head"><span class="section-num">02</span><h2 id="colour-title">Colour</h2><span class="section-meta">NEUTRAL FIRST, SIGNAL ONCE</span></header>
+          <p>Neutrals carry the page. One signal marks the live value, the active state, or the one thing that changed. Status colours describe status; they are never decoration. Carbon and Bone are separate designs, not an inversion.</p>
+          <div class="signal-strip" role="group" aria-label="Signal colour">
+            <button type="button" data-signal-option="vermilion" aria-pressed="true"><span>VERMILION</span></button>
+            <button type="button" data-signal-option="cobalt" aria-pressed="false"><span>COBALT</span></button>
+            <button type="button" data-signal-option="acid" aria-pressed="false"><span>ACID</span></button>
+            <button type="button" data-signal-option="marigold" aria-pressed="false"><span>MARIGOLD</span></button>
+            <button type="button" data-signal-option="moss" aria-pressed="false"><span>MOSS</span></button>
+            <button type="button" data-signal-option="rose" aria-pressed="false"><span>ROSE</span></button>
+            <button type="button" data-signal-option="ice" aria-pressed="false"><span>ICE</span></button>
+            <button type="button" data-signal-option="clay" aria-pressed="false"><span>CLAY</span></button>
+          </div>
+          <pre class="manual-code" aria-label="Signal token example"><code>:root { --signal: #b92a0b; }
+.mark { color: var(--signal); }
+.meter span { background: var(--signal); }</code></pre>
+          <p class="manual-aside">All eight signal pairs clear 4.5:1 in their intended mode. Colour alone never carries state; pair it with a word, a shape, or a position.</p>
+        </section>
+
+        <section id="type" class="manual-section" aria-labelledby="type-title">
+          <header class="section-head"><span class="section-num">03</span><h2 id="type-title">Type</h2><span class="section-meta">THREE FAMILIES, THREE JOBS</span></header>
+          <p>Archivo carries display and body. Fraunces is the single editorial gesture. Martian Mono handles data, labels, and code. Hierarchy comes from scale, width, and space before a new font.</p>
+          <dl class="type-spec">
+            <div><dt>DISPLAY</dt><dd class="spec-display">Measure twice.</dd></div>
+            <div><dt>EDITORIAL</dt><dd class="spec-editorial">Cut once.</dd></div>
+            <div><dt>DATA</dt><dd class="spec-data">14.2 dB / 04:12 UTC</dd></div>
+            <div><dt>BODY</dt><dd class="spec-body">Set prose at a comfortable measure. Keep metadata at 11px or larger, and never use all caps for a paragraph.</dd></div>
+          </dl>
+        </section>
+
+        <section id="plotter" class="manual-section" aria-labelledby="plotter-title">
+          <header class="section-head"><span class="section-num">04</span><h2 id="plotter-title">Plotter</h2><span class="section-meta">MEASURE, MAP, OR EXPLAIN</span></header>
+          <p>ASCII is an instrument, not wallpaper. A mark earns its place by mapping to data, measuring a grid, or explaining a relationship. Decorative marks are hidden from assistive technology; the information they show stays available as text.</p>
+          <div class="manual-figure">
+            <div class="figure-head"><span>FIG. 04 / LINK MARGIN</span><span>6H / SAMPLE</span></div>
+            <pre class="manual-ascii" aria-hidden="true" data-ascii>1.0 │        ╱╲
+    │   ╱╲  ╱  ╲
+0.5 │  ╱  ╲╱    ╲
+    │ ╱          ╲
+0.0 └──────────────</pre>
+            <table class="manual-table fig-table">
+              <caption>Link margin samples shown in the figure</caption>
+              <thead><tr><th scope="col">Time</th><th scope="col">Margin</th></tr></thead>
+              <tbody><tr><td>04:00</td><td>14.2 dB</td></tr><tr><td>04:15</td><td>11.8 dB</td></tr><tr><td>04:30</td><td>15.7 dB</td></tr></tbody>
+            </table>
+          </div>
+          <ul class="manual-list">
+            <li><span>ONE DEVICE</span><p>One primary graphic per viewport. Remove it if it only adds texture.</p></li>
+            <li><span>REAL DATA</span><p>The marks change when the values change. No random glyphs.</p></li>
+            <li><span>MOBILE</span><p>Simplify or reframe. Do not shrink a 96-column schematic to 6px.</p></li>
+          </ul>
+        </section>
+
+        <section id="motion" class="manual-section" aria-labelledby="motion-title">
+          <header class="section-head"><span class="section-num">05</span><h2 id="motion-title">Motion</h2><span class="section-meta">A MECHANISM, NOT A PERFORMANCE</span></header>
+          <p>Default to Mechanical: one entrance family and one feedback family. State changes are 140–180ms. One entrance is 320–460ms. There is no parallax, scroll-jacking, infinite decoration, or bounce.</p>
+          <ol class="motion-levels">
+            <li><span>STILL</span><div><h3>No optional motion</h3><p>Hover and focus only. Use for print-like pages and dense tools.</p></div><span>0</span></li>
+            <li><span>MECHANICAL</span><div><h3>One entrance, one feedback</h3><p>The default. Enough to show state and hierarchy.</p></div><span>2</span></li>
+            <li><span>DIRECTED</span><div><h3>One purposeful sequence</h3><p>Only when the subject needs a reveal or a process.</p></div><span>3</span></li>
+          </ol>
+          <div class="manual-callout manual-callout-signal">
+            <span class="callout-key">REDUCED</span>
+            <p>Under <code>prefers-reduced-motion</code>, remove transforms, clips, and sequences. Keep the final state available.</p>
+          </div>
+        </section>
+
+        <section id="review" class="manual-section" aria-labelledby="review-title">
+          <header class="section-head"><span class="section-num">06</span><h2 id="review-title">Review</h2><span class="section-meta">BEFORE YOU SAY DONE</span></header>
+          <p>Fix the biggest problem first. A page that renders is not a page that is finished.</p>
+          <ul class="checklist">
+            <li><span aria-hidden="true">[ ]</span> One h1; a logical heading outline.</li>
+            <li><span aria-hidden="true">[ ]</span> The offer and next step are clear in three seconds.</li>
+            <li><span aria-hidden="true">[ ]</span> No invented copy, proof, metrics, or logos.</li>
+            <li><span aria-hidden="true">[ ]</span> No sideways scroll at 320, 390, 768, 1024, or 1440.</li>
+            <li><span aria-hidden="true">[ ]</span> Keyboard focus visible; targets at least 44px on touch.</li>
+            <li><span aria-hidden="true">[ ]</span> Charts have a text path; status is not colour-only.</li>
+            <li><span aria-hidden="true">[ ]</span> One signal, one rule break, one primary plotter device.</li>
+            <li><span aria-hidden="true">[ ]</span> Reduced motion respected; no infinite decoration.</li>
+            <li><span aria-hidden="true">[ ]</span> Every claim checked; every unverified thing named.</li>
+          </ul>
+          <div class="manual-end">
+            <p>This is a working draft. The system is small on purpose; the next entry should earn its place.</p>
+            <a class="manual-next" href="./../../index.html">Return to the showcase <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <footer class="manual-foot">
+          <span>ARES FIELD MANUAL / SPECIMEN S-06 / 2026</span>
+          <span>MIT / FONTS UNDER SIL OFL 1.1</span>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <div class="sr-status" aria-live="polite" data-status></div>
+</body>
+</html>

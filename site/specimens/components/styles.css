@@ -191,3 +191,10 @@ ul, ol { list-style: none; padding: 0; }
   .demo-dialog footer .btn { width: 100%; }
   .btn { min-height: 44px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn[data-busy="true"]::after,
+  .state-meter i {
+    animation: none;
+  }
+}

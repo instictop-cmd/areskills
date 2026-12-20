@@ -198,7 +198,7 @@ code, pre { font-family: var(--font-mono); }
 
 /* ── Marquee strip ───────────────────────────────────────────── */
 
-.marquee {
+.chain {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -211,8 +211,8 @@ code, pre { font-family: var(--font-mono); }
   font-size: 11px;
   letter-spacing: 0.08em;
 }
-.marquee i { color: var(--ink-faint); font-style: normal; }
-.marquee-signal { color: var(--signal); }
+.chain i { color: var(--ink-faint); font-style: normal; }
+.chain-signal { color: var(--signal); }
 
 /* ── Shared section ─────────────────────────────────────────── */
 
@@ -387,7 +387,7 @@ code, pre { font-family: var(--font-mono); }
   .step { grid-template-columns: 1fr; gap: 12px; }
   .step-index { padding-top: 0; }
   .step-viz { grid-column: 1; }
-  .marquee { justify-content: flex-start; font-size: 10px; }
+  .chain { justify-content: flex-start; font-size: 10px; }
   .closing { text-align: left; }
   .closing .section-index { justify-content: flex-start; }
   .closing-actions { justify-content: flex-start; }

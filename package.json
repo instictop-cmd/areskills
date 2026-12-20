@@ -11,9 +11,12 @@
     "bin/",
     "src/",
     "skills/",
+    ".claude-plugin/",
     "README.md",
     "LICENSE",
-    "CREDITS.md"
+    "CREDITS.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20"

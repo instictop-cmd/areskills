@@ -52,6 +52,13 @@ npx areskills check ./site --quiet           # only print failures
 locally edited skill without `--force` (which keeps a timestamped backup).
 `check` reports objective HTML/CSS problems and exits non-zero on failures.
 
+Claude Code can also install the plugin manifest:
+
+```sh
+/plugin marketplace add instictop-cmd/areskills
+/plugin install areskills@areskills
+```
+
 ## The four expressions
 
 | Expression | Character | Use |

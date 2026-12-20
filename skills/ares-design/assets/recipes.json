@@ -1,5 +1,4 @@
 {
-  "$schema": "https://areskills.dev/schema/recipes-1.json",
   "version": 1,
   "house": {
     "modes": ["carbon", "bone"],
