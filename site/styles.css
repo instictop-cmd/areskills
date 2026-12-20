@@ -1527,7 +1527,7 @@ ol {
   padding: clamp(18px, 3vw, 32px);
   border: 1px solid var(--rule);
   background: var(--canvas);
-  transition: padding var(--duration-short) var(--ease-mechanical);
+  transition: opacity var(--duration-short) var(--ease-mechanical);
 }
 
 .lab-kicker { color: var(--ink-dim); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.07em; }

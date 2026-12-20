@@ -53,6 +53,7 @@
 [data-signal] {
   --signal-ink: light-dark(#f2efe5, #080807);
   --signal-soft: color-mix(in srgb, var(--signal) 13%, transparent);
+  --focus: var(--signal);
   --selection: color-mix(in srgb, var(--signal) 30%, transparent);
 }
 
@@ -120,8 +121,8 @@
   --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-mono: "Martian Mono", "SFMono-Regular", Consolas, monospace;
-  --font-display-stretch: 62%;
-  --font-display-weight: 500;
+  --font-display-stretch: 100%;
+  --font-display-weight: 600;
 
   --text-2xs: 10px;
   --text-xs: 11px;

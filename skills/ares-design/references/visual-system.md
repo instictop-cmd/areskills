@@ -49,7 +49,7 @@ Data series start with the signal, then ink, dim ink, a strong rule, success, an
 ## Type
 
 House families:
-- **Archivo** for display and body. Use `font-stretch: 62%` for the signature condensed display voice at large sizes, and normal width for reading. Tight tracking at display sizes; normal tracking for body.
+- **Archivo** for display and body. Use weight 600 with tight tracking (-0.04em) at large display sizes, and weight 400-500 at normal tracking for reading. Do not request a condensed width unless the bundled font actually has a working width axis; verify with a rendered measurement before claiming it.
 - **Fraunces** for one editorial display or emphasis moment. Italic is a spice, not a base; use it at most once per page.
 - **Martian Mono** for data, labels, coordinates, code, and technical metadata. Use `font-variant-numeric: tabular-nums` and never below 11px.
 
