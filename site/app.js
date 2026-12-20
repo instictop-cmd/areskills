@@ -210,3 +210,82 @@ if (plotX) plotX.textContent = String(plotPeak);
 if (plotY) plotY.textContent = peakValue.toFixed(2);
 
 plotterField();
+
+/* ── Recipe Lab ───────────────────────────────────────────────── */
+
+const lab = document.querySelector("[data-lab]");
+if (lab) {
+  const preview = lab.querySelector("[data-lab-preview]");
+  const state = { expression: "editorial", signal: "vermilion", density: 5, plotter: 4 };
+  const titles = {
+    editorial: ["Design that <em>commits.</em>", "Structure, one signal colour, and a plotter graphic that measures something real."],
+    instrument: ["Ground station <em>health</em>", "The answer first, then the evidence. Totals reconcile after filtering."],
+    poster: ["Night <em>shift</em>", "One statement. One field. One night."],
+    index: ["Selected <em>work</em>", "Six projects, ordered by year. Every mark maps to a record."],
+  };
+
+  function renderLab() {
+    preview.dataset.expression = state.expression;
+    preview.dataset.density = state.density <= 3 ? "sparse" : state.density >= 7 ? "dense" : "standard";
+    preview.dataset.plotter = String(state.plotter);
+    preview.dataset.signal = state.signal;
+
+    const [title, lede] = titles[state.expression];
+    lab.querySelector("[data-lab-preview-title]").innerHTML = title;
+    lab.querySelector("[data-lab-preview-lede]").textContent = lede;
+    lab.querySelector("[data-lab-preview-label]").textContent = state.expression.toUpperCase();
+    lab.querySelector("[data-lab-preview-signal]").textContent = state.signal.toUpperCase();
+    lab.querySelector("[data-lab-preview-no]").textContent = String(4 + state.plotter).padStart(3, "0");
+    lab.querySelector("[data-lab-density-value]").textContent = state.density;
+    lab.querySelector("[data-lab-plotter-value]").textContent = state.plotter;
+    lab.querySelector("[data-lab-card]").textContent =
+      `EXPRESSION  ${state.expression[0].toUpperCase() + state.expression.slice(1)}\nSIGNAL      ${state.signal[0].toUpperCase() + state.signal.slice(1)}\nDENSITY     ${state.density} / 10\nPLOTTER     ${state.plotter} / 10\nMOTION      mechanical`;
+
+    const ascii = lab.querySelector("[data-lab-ascii]");
+    if (ascii) ascii.style.opacity = String(0.35 + state.plotter * 0.065);
+
+    const url = new URL(location.href);
+    url.searchParams.set("expr", state.expression);
+    url.searchParams.set("signal", state.signal);
+    url.searchParams.set("density", state.density);
+    url.searchParams.set("plotter", state.plotter);
+    history.replaceState(null, "", url);
+  }
+
+  lab.querySelectorAll("[data-lab-expression]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.expression = button.dataset.labExpression;
+      lab.querySelectorAll("[data-lab-expression]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      renderLab();
+    });
+  });
+
+  lab.querySelectorAll("[data-lab-signal]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.signal = button.dataset.labSignal;
+      lab.querySelectorAll("[data-lab-signal]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      renderLab();
+    });
+  });
+
+  lab.querySelector("[data-lab-density]").addEventListener("input", (event) => {
+    state.density = Number(event.target.value);
+    renderLab();
+  });
+  lab.querySelector("[data-lab-plotter]").addEventListener("input", (event) => {
+    state.plotter = Number(event.target.value);
+    renderLab();
+  });
+
+  const params = new URLSearchParams(location.search);
+  if (params.has("expr")) state.expression = params.get("expr");
+  if (params.has("signal")) state.signal = params.get("signal");
+  if (params.has("density")) state.density = Number(params.get("density"));
+  if (params.has("plotter")) state.plotter = Number(params.get("plotter"));
+  lab.querySelector("[data-lab-density]").value = state.density;
+  lab.querySelector("[data-lab-plotter]").value = state.plotter;
+  lab.querySelectorAll("[data-lab-expression]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.labExpression === state.expression)));
+  lab.querySelectorAll("[data-lab-signal]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.labSignal === state.signal)));
+
+  renderLab();
+}

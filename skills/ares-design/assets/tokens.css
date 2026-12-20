@@ -34,16 +34,27 @@
 }
 
 /* ── Signal colours ───────────────────────────────────────────────
- * Each pair is validated for at least 4.5:1 against its intended canvas.
+ * Values use light-dark(), so a signal resolves correctly wherever it is
+ * declared, as long as color-scheme is set by data-theme on the same or an
+ * ancestor element. Each pair is validated for at least 4.5:1 on its canvas.
  */
-[data-signal="vermilion"] { --signal-dark: #ff5a36; --signal-light: #b92a0b; }
-[data-signal="cobalt"]    { --signal-dark: #6b8aff; --signal-light: #2044c2; }
-[data-signal="acid"]      { --signal-dark: #cdf25a; --signal-light: #4a6500; }
-[data-signal="marigold"]  { --signal-dark: #ffb72b; --signal-light: #845000; }
-[data-signal="moss"]      { --signal-dark: #79cc91; --signal-light: #196a37; }
-[data-signal="rose"]      { --signal-dark: #ff7590; --signal-light: #ae1a43; }
-[data-signal="ice"]       { --signal-dark: #72d8e8; --signal-light: #006775; }
-[data-signal="clay"]      { --signal-dark: #f0966b; --signal-light: #8e3b16; }
+:root { --signal: light-dark(#ff5a36, #b92a0b); }
+
+[data-signal="vermilion"] { --signal: light-dark(#b92a0b, #ff5a36); }
+[data-signal="cobalt"]    { --signal: light-dark(#2044c2, #6b8aff); }
+[data-signal="acid"]      { --signal: light-dark(#4a6500, #cdf25a); }
+[data-signal="marigold"]  { --signal: light-dark(#845000, #ffb72b); }
+[data-signal="moss"]     { --signal: light-dark(#196a37, #79cc91); }
+[data-signal="rose"]     { --signal: light-dark(#ae1a43, #ff7590); }
+[data-signal="ice"]      { --signal: light-dark(#006775, #72d8e8); }
+[data-signal="clay"]     { --signal: light-dark(#8e3b16, #f0966b); }
+
+:root,
+[data-signal] {
+  --signal-ink: light-dark(#f2efe5, #080807);
+  --signal-soft: color-mix(in srgb, var(--signal) 13%, transparent);
+  --selection: color-mix(in srgb, var(--signal) 30%, transparent);
+}
 
 /* ── Carbon (dark) ─────────────────────────────────────────────── */
 :root,
@@ -67,18 +78,12 @@
   --rule: #262622;
   --rule-dashed: #2e2e29;
 
-  --signal: var(--signal-dark, #ff5a36);
-  --signal-ink: #080807;
-  --signal-soft: color-mix(in srgb, var(--signal) 14%, transparent);
-  --signal-line: color-mix(in srgb, var(--signal) 45%, transparent);
 
   --success: #79cc91;
   --warning: #ffb72b;
   --danger: #ff6b6b;
   --info: #72d8e8;
 
-  --focus: var(--signal);
-  --selection: color-mix(in srgb, var(--signal) 32%, transparent);
 }
 
 /* ── Bone (light) ──────────────────────────────────────────────── */
@@ -102,18 +107,12 @@
   --rule-strong: #b8b2a2;
   --rule-dashed: #ccc6b7;
 
-  --signal: var(--signal-light, #b92a0b);
-  --signal-ink: #f2efe5;
-  --signal-soft: color-mix(in srgb, var(--signal) 12%, transparent);
-  --signal-line: color-mix(in srgb, var(--signal) 40%, transparent);
 
   --success: #196a37;
   --warning: #845000;
   --danger: #b42318;
   --info: #006775;
 
-  --focus: var(--signal);
-  --selection: color-mix(in srgb, var(--signal) 24%, transparent);
 }
 
 /* ── Type ──────────────────────────────────────────────────────── */

@@ -26,7 +26,7 @@
       <a href="#expressions">Expressions</a>
       <a href="#system">System</a>
       <a href="#specimens">Specimens</a>
-      <a href="#install">Install</a>
+      <a href="#install">Install</a><a href="#lab">Recipe Lab</a>
     </nav>
     <div class="header-tools">
       <button class="text-button" type="button" data-theme-toggle aria-pressed="false">
@@ -235,6 +235,78 @@
       </div>
     </section>
 
+    <section class="lab band" id="lab" aria-labelledby="lab-title">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="section-index">006 / RECIPE LAB</p>
+          <h2 id="lab-title">Turn the dials.<br><em>Watch the system hold.</em></h2>
+        </div>
+        <p class="section-note">A live sample composed from the same tokens as the skill. Change the expression, signal, density, and plotter intensity; the structure stays ARES.</p>
+      </div>
+
+      <div class="lab-shell" data-lab>
+        <div class="lab-controls" role="group" aria-label="Recipe controls">
+          <fieldset class="lab-field">
+            <legend>EXPRESSION</legend>
+            <div class="lab-options">
+              <button type="button" data-lab-expression="editorial" aria-pressed="true">Editorial</button>
+              <button type="button" data-lab-expression="instrument" aria-pressed="false">Instrument</button>
+              <button type="button" data-lab-expression="poster" aria-pressed="false">Poster</button>
+              <button type="button" data-lab-expression="index" aria-pressed="false">Index</button>
+            </div>
+          </fieldset>
+          <fieldset class="lab-field">
+            <legend>SIGNAL</legend>
+            <div class="lab-options lab-signals">
+              <button type="button" data-lab-signal="vermilion" aria-pressed="true" style="--c:#ff5a36"><span>Vermilion</span></button>
+              <button type="button" data-lab-signal="cobalt" aria-pressed="false" style="--c:#6b8aff"><span>Cobalt</span></button>
+              <button type="button" data-lab-signal="acid" aria-pressed="false" style="--c:#cdf25a"><span>Acid</span></button>
+              <button type="button" data-lab-signal="marigold" aria-pressed="false" style="--c:#ffb72b"><span>Marigold</span></button>
+              <button type="button" data-lab-signal="moss" aria-pressed="false" style="--c:#79cc91"><span>Moss</span></button>
+              <button type="button" data-lab-signal="rose" aria-pressed="false" style="--c:#ff7590"><span>Rose</span></button>
+              <button type="button" data-lab-signal="ice" aria-pressed="false" style="--c:#72d8e8"><span>Ice</span></button>
+              <button type="button" data-lab-signal="clay" aria-pressed="false" style="--c:#f0966b"><span>Clay</span></button>
+            </div>
+          </fieldset>
+          <div class="lab-sliders">
+            <label for="lab-density"><span>DENSITY</span><output data-lab-density-value>5</output></label>
+            <input id="lab-density" type="range" min="1" max="10" value="5" data-lab-density>
+            <label for="lab-plotter"><span>PLOTTER</span><output data-lab-plotter-value>4</output></label>
+            <input id="lab-plotter" type="range" min="0" max="10" value="4" data-lab-plotter>
+          </div>
+          <div class="lab-code">
+            <span>DIRECTION CARD</span>
+            <pre data-lab-card>EXPRESSION  Editorial
+SIGNAL      Vermilion
+DENSITY     5 / 10
+PLOTTER     4 / 10
+MOTION      mechanical</pre>
+          </div>
+        </div>
+
+        <div class="lab-preview" data-lab-preview data-expression="editorial">
+          <div class="lab-preview-head"><span>PREVIEW / <b data-lab-preview-label>EDITORIAL</b></span><span data-lab-preview-mode>THEME / CARBON</span></div>
+          <div class="lab-page">
+            <p class="lab-kicker">FIELD NOTE / <span data-lab-preview-no>004</span></p>
+            <h3 class="lab-headline" data-lab-preview-title>Design that <em>commits.</em></h3>
+            <p class="lab-lede" data-lab-preview-lede>Structure, one signal colour, and a plotter graphic that measures something real.</p>
+            <div class="lab-stat-row">
+              <div><span>MEDIAN</span><b data-lab-preview-stat>12.4<small>dB</small></b></div>
+              <div><span>STATIONS</span><b>03<small>/04</small></b></div>
+              <div><span>MOTION</span><b>MECH.</b></div>
+            </div>
+            <div class="lab-meter" aria-hidden="true"><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:.7"></span><span style="--on:0"></span><span style="--on:0"></span><span style="--on:0"></span><span style="--on:0"></span></div>
+            <pre class="lab-ascii" aria-hidden="true" data-lab-ascii>01 ┤      ╱╲
+02 ┤  ╱╲ ╱  ╲
+03 ┤ ╱  ╳    ╲
+04 ┤╱      ◆  ╲</pre>
+            <div class="lab-row"><span>X 34</span><span>Y 0.86</span><span>SIG <b data-lab-preview-signal>VERMILION</b></span></div>
+            <div class="lab-actions"><span class="lab-button">Primary</span><span class="lab-button lab-button-quiet">Secondary</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="specimens band" id="specimens" aria-labelledby="specimens-title">
       <div class="section-head section-head-row">
         <div>
@@ -245,9 +317,9 @@
       </div>
       <ul class="specimen-list">
         <li><span class="specimen-num">S-01</span><span class="specimen-name"><a href="./specimens/dashboard/">Operations dashboard</a></span><span class="specimen-tags">INSTRUMENT / DATA / STATES</span><span class="specimen-status">OPEN ↗</span></li>
-        <li><span class="specimen-num">S-02</span><span class="specimen-name">Product landing</span><span class="specimen-tags">EDITORIAL / PRODUCT / PROOF</span><span class="specimen-status">QUEUED</span></li>
-        <li><span class="specimen-num">S-03</span><span class="specimen-name">Studio portfolio</span><span class="specimen-tags">EDITORIAL / INDEX / ARTWORK</span><span class="specimen-status">QUEUED</span></li>
-        <li><span class="specimen-num">S-04</span><span class="specimen-name">Launch poster</span><span class="specimen-tags">POSTER / TYPE / SIGNAL</span><span class="specimen-status">QUEUED</span></li>
+        <li><span class="specimen-num">S-02</span><span class="specimen-name"><a href="./specimens/product/">Product landing</a></span><span class="specimen-tags">EDITORIAL / PRODUCT / PROOF</span><span class="specimen-status">OPEN ↗</span></li>
+        <li><span class="specimen-num">S-03</span><span class="specimen-name"><a href="./specimens/portfolio/">Studio portfolio</a></span><span class="specimen-tags">EDITORIAL / INDEX / ARTWORK</span><span class="specimen-status">OPEN ↗</span></li>
+        <li><span class="specimen-num">S-04</span><span class="specimen-name"><a href="./specimens/launch/">Launch poster</a></span><span class="specimen-tags">POSTER / TYPE / SIGNAL</span><span class="specimen-status">OPEN ↗</span></li>
       </ul>
     </section>
   </main>
@@ -259,7 +331,7 @@
         <p class="footer-line">Structure is the composition.<br>Signal is the surprise.</p>
       </div>
       <div class="footer-columns">
-        <div><span>PROJECT</span><a href="https://github.com/instictop-cmd/areskills">GitHub</a><a href="#install">Install</a><a href="#system">System</a></div>
+        <div><span>PROJECT</span><a href="https://github.com/instictop-cmd/areskills">GitHub</a><a href="#install">Install</a><a href="#lab">Recipe Lab</a><a href="#system">System</a></div>
         <div><span>CREDITS</span><span class="footer-plain">Inspired by Nothing Design, Taste, UI UX Pro Max</span><span class="footer-plain">Fonts under SIL OFL 1.1</span></div>
       </div>
     </div>
