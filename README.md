@@ -53,6 +53,22 @@ npx areskills check ./site --quiet           # only print failures
 locally edited skill without `--force` (which keeps a timestamped backup).
 `check` reports objective HTML/CSS problems and exits non-zero on failures.
 
+Example output:
+
+```text
+ARES check / 15 files
+
+site/specimens/dashboard/index.html
+  WARN   82  Input has no visible label or accessible name. [input-label]
+
+0 fail / 1 warn / 0 info / 15 files
+```
+
+`check` reads files and prints findings; it never edits them. The skill folder
+ships in `skills/ares-design/` and the plugin manifests are in
+`.claude-plugin/`; both are included in the npm tarball. See
+[RELEASING.md](RELEASING.md) for the publish procedure.
+
 Claude Code can also install the plugin manifest:
 
 ```sh
@@ -96,7 +112,8 @@ npm run serve        # http://127.0.0.1:4173
 ```
 
 The showcase in `site/` is also the reference implementation of the system.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the workspace and quality bar.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workspace and quality bar, and
+[RELEASING.md](RELEASING.md) for publishing.
 
 ## License
 
