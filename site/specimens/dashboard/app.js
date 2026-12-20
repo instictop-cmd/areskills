@@ -135,7 +135,7 @@ function renderTable() {
       const stationState = station.margin < 10 ? "warning" : "nominal";
       const word = stationState === "warning" ? "degraded" : "nominal";
       return `<tr data-station="${station.id}"${station.id === state.selected ? ' class="is-selected"' : ""}>
-        <td><button class="row-select" type="button" data-select="${station.id}" aria-pressed="${station.id === state.selected}">${station.name}</button><span class="station-id">${station.id}</span></td>
+        <td><button class="row-select" type="button" data-select="${station.id}" aria-pressed="${station.id === state.selected}">${station.name}</button><span class="station-id">${station.id}</span><span class="station-extra">${station.elevation}° · ${station.loss.toFixed(2)}% · ${station.bitrate.toFixed(2)} Mbps</span></td>
         <td>${station.region}</td>
         <td class="num">${station.margin.toFixed(1)} dB</td>
         <td class="num">${station.elevation}°</td>

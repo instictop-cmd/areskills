@@ -94,7 +94,10 @@ const themeLabel = document.querySelector("[data-theme-label]");
 function applyTheme(theme) {
   root.dataset.theme = theme;
   const dark = theme === "carbon";
-  if (themeButton) themeButton.setAttribute("aria-pressed", String(!dark));
+  if (themeButton) {
+    themeButton.setAttribute("aria-pressed", String(!dark));
+    themeButton.setAttribute("aria-label", dark ? "Switch to Bone mode" : "Switch to Carbon mode");
+  }
   if (themeLabel) themeLabel.textContent = dark ? "Bone mode" : "Carbon mode";
   paintSwatches();
   try {
@@ -278,10 +281,17 @@ if (lab) {
   });
 
   const params = new URLSearchParams(location.search);
-  if (params.has("expr")) state.expression = params.get("expr");
-  if (params.has("signal")) state.signal = params.get("signal");
-  if (params.has("density")) state.density = Number(params.get("density"));
-  if (params.has("plotter")) state.plotter = Number(params.get("plotter"));
+  const expressions = Object.keys(titles);
+  const signals = Object.keys(signalHex);
+  const clamp = (value, min, max) => {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return min;
+    return Math.max(min, Math.min(max, Math.round(number)));
+  };
+  if (expressions.includes(params.get("expr"))) state.expression = params.get("expr");
+  if (signals.includes(params.get("signal"))) state.signal = params.get("signal");
+  if (params.has("density")) state.density = clamp(params.get("density"), 1, 10);
+  if (params.has("plotter")) state.plotter = clamp(params.get("plotter"), 0, 10);
   lab.querySelector("[data-lab-density]").value = state.density;
   lab.querySelector("[data-lab-plotter]").value = state.plotter;
   lab.querySelectorAll("[data-lab-expression]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.labExpression === state.expression)));
