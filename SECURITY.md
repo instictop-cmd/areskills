@@ -2,14 +2,13 @@
 
 ## Supported versions
 
-ARES is pre-release. Only the latest published version receives fixes.
+ARES is pre-release. Only the latest released version receives fixes.
 
 ## Reporting
 
 Please report vulnerabilities privately through GitHub's
-[Security Advisories](https://github.com/instictop-cmd/areskills/security/advisories/new),
-or contact the maintainer at [@instictop-cmd](https://github.com/instictop-cmd) if
-the repository is not public yet. Do not open a public issue. Include what is affected, how to reproduce it, and
+[Security Advisories](https://github.com/instictop-cmd/areskills/security/advisories/new).
+Do not open a public issue. Include what is affected, how to reproduce it, and
 the impact you believe it has. You should get an acknowledgement within a few
 days.
 

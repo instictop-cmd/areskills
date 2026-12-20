@@ -4,7 +4,7 @@ All notable changes are recorded here. The format follows Keep a Changelog, and 
 
 ## [0.1.0] - 2026-12-20
 
-Release candidate. Not yet published to npm.
+Release candidate. The source is public; the npm release is pending.
 
 ### Added
 
@@ -19,5 +19,5 @@ Release candidate. Not yet published to npm.
 
 ### Notes
 
-- The repository is private by the owner's choice; the npm package is unpublished.
+- The repository is public; the npm package is pending its first publish.
 - Fonts are third-party works under the SIL OFL 1.1.

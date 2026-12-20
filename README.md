@@ -6,8 +6,9 @@ ARES is a design skill and toolkit for AI coding agents. It gives agents a point
 of view: strict structure, one signal colour, a plotter-inspired graphic language,
 and motion that behaves like a mechanism instead of a decoration.
 
-> Status: release candidate. The skill, CLI, and specimen gallery are built and
-> verified locally. The npm package is not published yet.
+> Status: public source, release candidate. The skill, CLI, and specimen gallery
+> are built and verified locally. The first npm release is being published; until
+> it lands, install from this repository with the plugin or clone commands below.
 
 ## What it is
 
@@ -28,13 +29,28 @@ and an interface that survives a screenshot with the decoration removed.
 
 ## Install
 
-Once published:
+From npm:
 
 ```sh
 npx areskills init
 ```
 
-This installs the `ares-design` skill for the agents you choose. It does not
+If npm returns a 404 (the first release has not landed yet), install the plugin
+from this repository:
+
+```sh
+/plugin marketplace add instictop-cmd/areskills
+/plugin install areskills@areskills
+```
+
+Or clone and copy the skill directly:
+
+```sh
+git clone https://github.com/instictop-cmd/areskills.git
+cp -r areskills/skills/ares-design ~/.claude/skills/
+```
+
+`init` installs the `ares-design` skill for the agents you choose. It does not
 modify your home directory from an npm postinstall hook.
 
 ```sh
@@ -68,13 +84,6 @@ site/specimens/dashboard/index.html
 ships in `skills/ares-design/` and the plugin manifests are in
 `.claude-plugin/`; both are included in the npm tarball. See
 [RELEASING.md](RELEASING.md) for the publish procedure.
-
-Claude Code can also install the plugin manifest:
-
-```sh
-/plugin marketplace add instictop-cmd/areskills
-/plugin install areskills@areskills
-```
 
 ## Specimens
 
