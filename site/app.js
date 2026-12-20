@@ -221,34 +221,46 @@ function pipelinePlate() {
   const target = document.querySelector("[data-pipeline]");
   if (!target) return;
   const steps = ["BRIEF", "DIRECTION", "TOKENS", "BUILD", "CHECK"];
-  const sequence = steps.map((step, i) => `[${String(i + 1).padStart(2, "0")} ${step}]`).join("→");
-  const width = sequence.length + 8;
+  const stack = window.matchMedia("(max-width: 720px)").matches;
+  const hot = (char) => `<span class="hot">${char}</span>`;
+
+  if (stack) {
+    // Vertical instrument: one step per row, the checkpoint last.
+    const rows = steps.map((step, i) => {
+      const isLast = i === steps.length - 1;
+      return `${isLast ? "◆" : "│"} ${String(i + 1).padStart(2, "0")} ${step.padEnd(10)}${isLast ? "" : "  │"}`;
+    });
+    target.innerHTML = rows.map((row) => row.replace(/◆/g, hot("◆"))).join("\n");
+    return;
+  }
+
+  // Horizontal: pure ASCII so every glyph shares one advance.
+  const sequence = steps.map((step, i) => `[${String(i + 1).padStart(2, "0")} ${step}]`).join(">");
   const start = 4;
+  const width = sequence.length + 8;
   const checkStart = sequence.lastIndexOf("[05 CHECK]");
   const checkCol = start + checkStart + "[05 CHECK]".length - 1;
   const rows = 5;
   const grid = Array.from({ length: rows }, () => Array(width).fill(" "));
 
   for (let col = 0; col < width; col += 1) {
-    grid[0][col] = col === 0 ? "┌" : col === width - 1 ? "┐" : "─";
-    grid[rows - 1][col] = col === 0 ? "└" : col === width - 1 ? "┘" : "─";
+    grid[0][col] = col === 0 ? "+" : col === width - 1 ? "+" : "-";
+    grid[rows - 1][col] = col === 0 ? "+" : col === width - 1 ? "+" : "-";
   }
   for (let r = 1; r < rows - 1; r += 1) {
-    grid[r][0] = "│";
-    grid[r][width - 1] = "│";
+    grid[r][0] = "|";
+    grid[r][width - 1] = "|";
   }
   [...sequence].forEach((char, offset) => {
     grid[2][start + offset] = char;
   });
-  grid[1][checkCol] = "┊";
+  grid[1][checkCol] = "|";
   grid[3][checkCol] = "◆";
 
   target.innerHTML = grid
     .map((line) =>
       line
-        .map((char, col) =>
-          col === checkCol && "◆┊".includes(char) ? `<span class="hot">${char}</span>` : char,
-        )
+        .map((char, col) => (col === checkCol && "◆".includes(char) ? hot(char) : char))
         .join(""),
     )
     .join("\n");
