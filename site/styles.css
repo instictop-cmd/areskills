@@ -1282,6 +1282,9 @@ ol {
   }
 
   .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     white-space: nowrap;
   }
 
@@ -1472,6 +1475,7 @@ ol {
 }
 
 @media (max-width: 420px) {
+  .signal-swatches button { font-size: 9px; }
   .brand-word {
     font-size: 15px;
   }

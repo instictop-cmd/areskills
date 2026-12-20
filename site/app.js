@@ -109,6 +109,8 @@ function applyTheme(theme) {
     themeButton.setAttribute("aria-label", dark ? "Switch to Bone mode" : "Switch to Carbon mode");
   }
   if (themeLabel) themeLabel.textContent = dark ? "Bone mode" : "Carbon mode";
+  const labMode = document.querySelector("[data-lab-preview-mode]");
+  if (labMode) labMode.textContent = `THEME / ${dark ? "CARBON" : "BONE"}`;
   paintSwatches();
   try {
     localStorage.setItem("ares-theme", theme);
@@ -337,7 +339,6 @@ if (lab) {
     target.innerHTML = lines.join("\n");
     lab.querySelector("[data-lab-x]").textContent = String(peakIndex);
     lab.querySelector("[data-lab-y]").textContent = values[peakIndex].toFixed(2);
-    lab.querySelector("[data-lab-peak]").textContent = `${values[peakIndex].toFixed(2)}`;
   }
 
   function renderLab() {

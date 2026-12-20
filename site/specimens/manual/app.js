@@ -44,20 +44,24 @@ function setTheme(theme) {
 themeButton.addEventListener("click", () => setTheme(root.dataset.theme === "bone" ? "carbon" : "bone"));
 
 const links = $$(".manual-toc nav a");
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    links.forEach((link) => {
-      const active = link.getAttribute("href") === `#${visible.target.id}`;
-      if (active) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-15% 0px -65% 0px", threshold: [0.05, 0.3] });
+const railSections = links
+  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+  .filter((entry) => entry.section);
+
+function trackManualRail() {
+  if (!railSections.length) return;
+  const line = 96;
+  const measured = railSections.map((entry) => ({ ...entry, top: entry.section.getBoundingClientRect().top }));
+  const above = measured.filter((entry) => entry.top <= line).sort((a, b) => b.top - a.top);
+  const activeLink = (above[0] ?? measured.slice().sort((a, b) => a.top - b.top)[0]).link;
   links.forEach((link) => {
-    const section = document.querySelector(link.getAttribute("href"));
-    if (section) observer.observe(section);
+    if (link === activeLink) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
   });
 }
+
+window.addEventListener("scroll", trackManualRail, { passive: true });
+window.addEventListener("resize", trackManualRail);
+trackManualRail();
 
 paintSwatches();

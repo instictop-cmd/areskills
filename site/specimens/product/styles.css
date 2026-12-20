@@ -394,3 +394,7 @@ code, pre { font-family: var(--font-mono); }
   .footer-cols { grid-template-columns: 1fr; }
   .install-command { font-size: 11px; }
 }
+
+@media (max-width: 760px) {
+  .nav-links a, .nav-cta { display: inline-flex; align-items: center; min-height: 44px; }
+}

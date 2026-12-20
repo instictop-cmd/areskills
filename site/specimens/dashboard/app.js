@@ -427,12 +427,9 @@ const railSections = railLinks
 function trackRail() {
   if (!railSections.length) return;
   const line = 96;
-  let active = railSections[0];
-  for (const section of railSections) {
-    const top = section.getBoundingClientRect().top;
-    if (top <= line) active = section;
-    else break;
-  }
+  const measured = railSections.map((section) => ({ section, top: section.getBoundingClientRect().top }));
+  const above = measured.filter((entry) => entry.top <= line).sort((a, b) => b.top - a.top);
+  const active = (above[0] ?? measured.slice().sort((a, b) => a.top - b.top)[0]).section;
   railLinks.forEach((link) => {
     if (link.getAttribute("href") === `#${active.id}`) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");

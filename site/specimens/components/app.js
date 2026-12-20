@@ -68,17 +68,22 @@ dialog.addEventListener("close", () => $("[data-open-dialog]").focus());
 
 /* Rail current section */
 const links = [...document.querySelectorAll(".sheet-rail nav a")];
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    links.forEach((link) => {
-      if (link.getAttribute("href") === `#${visible.target.id}`) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-10% 0px -70% 0px", threshold: [0.05, 0.3] });
+const railSections = links
+  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+  .filter((entry) => entry.section);
+
+function trackSheetRail() {
+  if (!railSections.length) return;
+  const line = 96;
+  const measured = railSections.map((entry) => ({ ...entry, top: entry.section.getBoundingClientRect().top }));
+  const above = measured.filter((entry) => entry.top <= line).sort((a, b) => b.top - a.top);
+  const activeLink = (above[0] ?? measured.slice().sort((a, b) => a.top - b.top)[0]).link;
   links.forEach((link) => {
-    const section = document.querySelector(link.getAttribute("href"));
-    if (section) observer.observe(section);
+    if (link === activeLink) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   });
 }
+
+window.addEventListener("scroll", trackSheetRail, { passive: true });
+window.addEventListener("resize", trackSheetRail);
+trackSheetRail();
