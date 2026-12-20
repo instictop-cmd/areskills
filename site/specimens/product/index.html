@@ -114,7 +114,7 @@
             <p>Queries, charts and log excerpts stay attached to the entry that used them. Nothing important lives only in a screenshot.</p>
           </div>
           <div class="step-viz step-viz-bars" aria-hidden="true">
-            <span style="--w:18%"></span><span style="--w:31%"></span><span style="--w:26%"></span><span style="--w:74%"></span><span style="--w:92%"></span>
+            <span style="--h:14px"></span><span style="--h:26px"></span><span style="--h:21px"></span><span style="--h:58px"></span><span style="--h:72px"></span>
           </div>
         </li>
         <li class="step">
@@ -152,10 +152,20 @@
           <p class="evidence-big">Readable<span>by the next person</span></p>
           <p class="evidence-copy">Every entry has an author, a time, and the context it was written in. No mystery dashboards.</p>
         </article>
-        <article class="evidence-card evidence-card-wide">
+        <article class="evidence-card evidence-card-full">
           <header><span>SEARCH</span><span>FTS + EMBEDDINGS</span></header>
-          <p class="evidence-big">Find the <em>why</em><span>not just the error string</span></p>
-          <p class="evidence-copy">Search across questions, queries, and conclusions. "That thing about the token cache" is a valid query.</p>
+          <div class="search-demo">
+            <div>
+              <p class="evidence-big">Find the <em>why</em><span>not just the error string</span></p>
+              <p class="evidence-copy">Search across questions, queries, and conclusions. "That thing about the token cache" is a valid query.</p>
+            </div>
+            <div class="search-lines" aria-hidden="true">
+              <p><span>&gt;</span> token cache tenant</p>
+              <p class="search-hit"><span>04:26</span> cache key lost tenant prefix <b>INV-019</b></p>
+              <p class="search-hit"><span>11:02</span> retry loop after cache miss <b>INV-014</b></p>
+              <p class="search-hit"><span>18:40</span> runbook 07 linked to 3 notebooks <b>RB-07</b></p>
+            </div>
+          </div>
         </article>
       </div>
     </section>
