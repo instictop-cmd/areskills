@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="carbon" data-signal="rose" data-motion="mechanical">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The ARES component and state sheet: buttons, fields, tables, meters, overlays, and feedback patterns.">
+  <title>Component sheet — ARES specimen</title>
+  <link rel="preload" href="../../assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/martian-mono-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sheet">
+    <aside class="sheet-rail" aria-label="Sections">
+      <a class="sheet-brand" href="../../index.html"><span aria-hidden="true">A+</span> ARES / COMPONENTS</a>
+      <nav aria-label="Component sections">
+        <a href="#type" aria-current="page">01 Type</a>
+        <a href="#buttons">02 Buttons</a>
+        <a href="#fields">03 Fields</a>
+        <a href="#states">04 States</a>
+        <a href="#data">05 Data</a>
+        <a href="#overlay">06 Overlay</a>
+      </nav>
+      <div class="sheet-rail-foot">
+        <span>v0.1 / SPECIMEN S-05</span>
+        <span>BOTH MODES</span>
+        <button type="button" data-theme-toggle aria-pressed="false"><span aria-hidden="true">[ ]</span> <span data-theme-label>Bone mode</span></button>
+      </div>
+    </aside>
+
+    <main class="sheet-main" id="main">
+      <header class="sheet-head">
+        <p class="sheet-kicker">REFERENCE / NOT A TEMPLATE</p>
+        <h1>Components, with their behaviour attached.</h1>
+        <p class="sheet-lede">Every control below is native or follows a known ARIA pattern. States are shown, not implied. Try them with a keyboard.</p>
+      </header>
+
+      <section class="block" id="type" aria-labelledby="type-title">
+        <header class="block-head"><h2 id="type-title">01 / Type</h2><span>THREE FAMILIES, THREE ROLES</span></header>
+        <div class="type-grid">
+          <div class="type-sample type-display"><span class="type-label">DISPLAY / ARCHIVO 62%</span><span class="type-big">Measure twice.</span></div>
+          <div class="type-sample type-editorial"><span class="type-label">EDITORIAL / FRAUNCES ITALIC</span><span class="type-big">Cut once.</span></div>
+          <div class="type-sample type-data"><span class="type-label">DATA / MARTIAN MONO</span><span class="type-big">14.2 dB / 04:12 UTC</span></div>
+          <div class="type-sample type-body"><span class="type-label">BODY / ARCHIVO 400</span><p>Body copy stays at a readable measure with a line height that gives the eye somewhere to land. Metadata never drops below 11px.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="buttons" aria-labelledby="buttons-title">
+        <header class="block-head"><h2 id="buttons-title">02 / Buttons</h2><span>ONE PRIMARY PER VIEW</span></header>
+        <div class="button-grid">
+          <div><span class="demo-label">DEFAULT</span><button class="btn btn-solid" type="button">Run query</button></div>
+          <div><span class="demo-label">SECONDARY</span><button class="btn btn-line" type="button">Export CSV</button></div>
+          <div><span class="demo-label">GHOST</span><button class="btn btn-ghost" type="button">Dismiss</button></div>
+          <div><span class="demo-label">DESTRUCTIVE</span><button class="btn btn-danger" type="button">Delete 14</button></div>
+          <div><span class="demo-label">LOADING</span><button class="btn btn-solid" type="button" data-loading><span data-loading-label>Sync now</span></button></div>
+          <div><span class="demo-label">DISABLED</span><button class="btn btn-line" type="button" disabled>Needs a source</button></div>
+        </div>
+        <p class="demo-note">Disabled controls explain the prerequisite nearby. Loading keeps the label's width and announces the state.</p>
+      </section>
+
+      <section class="block" id="fields" aria-labelledby="fields-title">
+        <header class="block-head"><h2 id="fields-title">03 / Fields</h2><span>LABEL, HINT, ERROR</span></header>
+        <form class="field-grid" novalidate>
+          <div class="field">
+            <label for="email">WORK EMAIL</label>
+            <p class="field-hint" id="email-hint">We send the access link here.</p>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-hint" value="mira@">
+            <p class="field-error" id="email-error" hidden>Add the domain, for example mira@studio.example.</p>
+          </div>
+          <div class="field">
+            <label for="role">ROLE</label>
+            <select id="role"><option>Editor</option><option>Viewer</option><option>Admin</option></select>
+          </div>
+          <div class="field">
+            <label for="note">NOTE <span class="optional">(OPTIONAL)</span></label>
+            <textarea id="note" rows="3" placeholder="Context for the next person"></textarea>
+          </div>
+          <div class="field field-inline">
+            <label class="check"><input type="checkbox" checked> Keep me in the notebook</label>
+            <label class="check"><input type="checkbox"> Send a copy</label>
+          </div>
+          <div class="field field-inline">
+            <label class="switch"><input type="checkbox" role="switch" checked> Live updates</label>
+            <button class="btn btn-solid" type="submit">Save changes</button>
+          </div>
+        </form>
+        <p class="demo-note">Errors preserve input, sit next to the field, and say how to fix it. Labels are always visible.</p>
+      </section>
+
+      <section class="block" id="states" aria-labelledby="states-title">
+        <header class="block-head"><h2 id="states-title">04 / States</h2><span>INLINE BY DEFAULT</span></header>
+        <ul class="state-list">
+          <li><span class="state-key">SAVED</span><p>Changes saved at 04:30 UTC.</p><span class="state-word state-ok">CONFIRMED</span></li>
+          <li><span class="state-key">EMPTY</span><p>No notebooks yet. Start one to keep an investigation.</p><button class="btn btn-line btn-small" type="button">Start a notebook</button></li>
+          <li><span class="state-key">ERROR</span><p>We couldn't reach the API. Check the endpoint and retry.</p><button class="btn btn-line btn-small" type="button">Retry</button></li>
+          <li><span class="state-key">PARTIAL</span><p>Showing 30 of 124 rows. One source is still loading.</p><span class="state-word state-warn">PARTIAL</span></li>
+          <li><span class="state-key">LOADING</span><p>Fetching 3 sources…</p><span class="state-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </section>
+
+      <section class="block" id="data" aria-labelledby="data-title">
+        <header class="block-head"><h2 id="data-title">05 / Data</h2><span>TEXT PATH ALWAYS</span></header>
+        <div class="data-layout">
+          <div class="table-wrap">
+            <table class="demo-table">
+              <caption>Recent samples for station ARC-01</caption>
+              <thead><tr><th scope="col">Time</th><th scope="col" class="num">Margin</th><th scope="col">State</th></tr></thead>
+              <tbody>
+                <tr><td>04:30</td><td class="num">15.7 dB</td><td><span class="chip chip-ok">nominal</span></td></tr>
+                <tr><td>04:25</td><td class="num">11.2 dB</td><td><span class="chip chip-ok">nominal</span></td></tr>
+                <tr><td>04:20</td><td class="num">8.6 dB</td><td><span class="chip chip-warn">degraded</span></td></tr>
+                <tr><td>04:15</td><td class="num">14.2 dB</td><td><span class="chip chip-ok">nominal</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="meter-demo">
+            <div class="meter-label"><span>ERROR BUDGET</span><span>72%</span></div>
+            <div class="meter-track" role="meter" aria-label="Error budget remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:.7"></span><span style="--on:0"></span><span style="--on:0"></span></div>
+            <div class="meter-label meter-label-second"><span>DISK</span><span>34%</span></div>
+            <div class="meter-track" role="meter" aria-label="Disk used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34"><span style="--on:1"></span><span style="--on:1"></span><span style="--on:.4"></span><span style="--on:0"></span><span style="--on:0"></span><span style="--on:0"></span><span style="--on:0"></span><span style="--on:0"></span></div>
+            <pre class="mini-ascii" aria-hidden="true">14 ┤      ╭╮
+12 ┤  ╭╮  │╰╮
+10 ┤──╯╰──╯ ╰──
+ 8 ┤
+   └─ 04:00 ── 04:30</pre>
+            <p class="demo-note">The ASCII plot is decorative here; the table carries the values.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="overlay" aria-labelledby="overlay-title">
+        <header class="block-head"><h2 id="overlay-title">06 / Overlay</h2><span>NATIVE DIALOG</span></header>
+        <div class="overlay-demo">
+          <button class="btn btn-line" type="button" data-open-dialog>Open dialog</button>
+          <span class="demo-note">Escape closes. Focus returns to this button.</span>
+        </div>
+        <dialog class="demo-dialog" data-dialog aria-labelledby="dialog-title">
+          <header><h2 id="dialog-title">Delete this notebook?</h2><button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">[ X ]</button></header>
+          <p>INV-019 and its 6 entries will be removed. This cannot be undone.</p>
+          <footer><button class="btn btn-line" type="button" data-close-dialog>Cancel</button><button class="btn btn-danger" type="button" data-close-dialog>Delete notebook</button></footer>
+        </dialog>
+      </section>
+
+      <footer class="sheet-foot"><span>ARES / COMPONENT SHEET / S-05</span><span>NO TRACKERS / NO OUTSIDE REQUESTS</span></footer>
+    </main>
+  </div>
+  <div class="sr-status" aria-live="polite" data-status></div>
+</body>
+</html>
