@@ -56,7 +56,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 .manual-lede { max-width: 58ch; margin-top: 22px; color: var(--ink-muted); font-size: 17px; line-height: 1.6; }
 .manual-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--rule); }
 .manual-facts div { padding-right: 16px; border-right: 1px solid var(--rule); }
-.manual-facts div + div { padding-left: 16px; }
+.manual-facts div:nth-child(even) { padding-left: 16px; }
 .manual-facts div:last-child { border-right: 0; }
 .manual-facts dt { color: var(--ink-dim); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; }
 .manual-facts dd { margin: 5px 0 0; font-family: var(--font-mono); font-size: 16px; }
@@ -135,7 +135,13 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   .manual-article { padding-inline: clamp(16px, 4vw, 32px); }
   .manual-toc { position: static; height: auto; padding: 0 16px; border-right: 0; border-bottom: 1px solid var(--rule); }
   .toc-title { display: none; }
-  .manual-toc nav { display: flex; gap: 0; margin-top: 0; overflow-x: auto; }
+  .manual-toc nav {
+    display: flex;
+    gap: 0;
+    margin-top: 0;
+    overflow-x: auto;
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
   .manual-toc nav a { white-space: nowrap; padding: 12px 10px; border-left: 0; border-bottom: 2px solid transparent; }
   .manual-toc nav a[aria-current="true"] { border-left-color: transparent; border-bottom-color: var(--signal); }
   .toc-foot { display: none; }

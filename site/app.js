@@ -213,7 +213,7 @@ function pipelinePlate() {
   const width = sequence.length + 8;
   const start = 4;
   const checkStart = sequence.lastIndexOf("[05 CHECK]");
-  const checkCol = start + checkStart + 5;
+  const checkCol = start + checkStart + "[05 CHECK]".length - 1;
   const rows = 5;
   const grid = Array.from({ length: rows }, () => Array(width).fill(" "));
 

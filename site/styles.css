@@ -1096,6 +1096,7 @@ ol {
 
 .pipeline-spec dt { color: var(--ink-dim); letter-spacing: 0.04em; }
 .pipeline-spec dd { margin: 0; color: var(--ink-muted); text-align: right; }
+.lab-ascii .hot { color: var(--signal); }
 
 .plate-ascii {
   margin-top: 22px;
@@ -1412,6 +1413,10 @@ ol {
     grid-template-columns: 1fr;
   }
 
+  .plate-plotter-body { grid-template-columns: minmax(0, 1fr); }
+  .plate-ascii { font-size: 9px; }
+  .pipeline-spec div { grid-template-columns: 1fr; gap: 2px; }
+  .pipeline-spec dd { text-align: left; }
   .plate-cell,
   .plate-type,
   .plate-signal,
