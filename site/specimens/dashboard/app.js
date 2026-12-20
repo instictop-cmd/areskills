@@ -178,7 +178,9 @@ function renderChart() {
     .join("");
 
   const points = values.map((value, i) => `${x(i).toFixed(1)},${y(value).toFixed(1)}`).join(" ");
-  const ticks = [0, 0.25, 0.5, 0.75, 1]
+  const narrow = window.matchMedia("(max-width: 760px)").matches;
+  const tickPositions = narrow ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+  const ticks = tickPositions
     .map((at) => {
       const index = Math.round(at * (values.length - 1));
       return `<text x="${x(index)}" y="${height - 6}" text-anchor="${at === 0 ? "start" : at === 1 ? "end" : "middle"}">${timeLabel(index, values.length, state.range)}</text>`;
@@ -186,7 +188,7 @@ function renderChart() {
     .join("");
 
   const threshold = y(10);
-  const event = `<line class="event-line" x1="${x(Math.round(values.length * 0.72))}" x2="${x(Math.round(values.length * 0.72))}" y1="${pad.top}" y2="${height - pad.bottom}"/><circle class="event-mark" cx="${x(Math.round(values.length * 0.72))}" cy="${pad.top + 4}" r="2.5"/><text class="event-label" x="${x(Math.round(values.length * 0.72)) + 6}" y="${pad.top + 7}">RAIN FADE</text>`;
+  const event = `<line class="event-line" x1="${x(Math.round(values.length * 0.72))}" x2="${x(Math.round(values.length * 0.72))}" y1="${pad.top}" y2="${height - pad.bottom}"/><circle class="event-mark" cx="${x(Math.round(values.length * 0.72))}" cy="${pad.top + 4}" r="2.5"/>${narrow ? "" : `<text class="event-label" x="${x(Math.round(values.length * 0.72)) + 6}" y="${pad.top + 7}">RAIN FADE</text>`}`;
 
   svg.innerHTML = `
     <desc id="chart-svg-desc">A line plot of link margin in decibels for ${station.name}. Use the arrow keys to inspect samples. The full data is in the adjacent data table.</desc>

@@ -711,7 +711,9 @@ input[type="search"]::placeholder { color: var(--ink-faint); }
   .workspace { grid-template-columns: 1fr; }
   .chart-panel, .budget-panel, .stations-panel, .events-panel { grid-column: span 1; }
   .panel-head { flex-wrap: wrap; }
-  .chart-wrap { padding-inline: 6px; }
+  .chart-wrap { padding-inline: 4px; }
+  .chart text { font-size: 20px; }
+  .chart .event-label { display: none; }
   .chart-readout { gap: 10px; font-size: 10px; }
   .budget-ascii { font-size: 11px; }
   .page-foot span:nth-child(2) { display: none; }
@@ -733,4 +735,20 @@ input[type="search"]::placeholder { color: var(--ink-faint); }
   .row-select { font-size: 12px; }
   .event-list li { grid-template-columns: 46px minmax(0, 1fr); }
   .event-state { grid-column: 2; }
+}
+
+@media (max-width: 760px) {
+  .theme-toggle,
+  .segmented button,
+  select,
+  input[type="search"],
+  .reset-button,
+  .data-disclosure summary,
+  .sort-button,
+  .row-select,
+  .rail-nav a {
+    min-height: 44px;
+  }
+  .theme-toggle { padding-inline: 6px; }
+  .segmented button { padding-inline: 14px; }
 }
