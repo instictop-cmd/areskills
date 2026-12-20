@@ -166,12 +166,20 @@ ol {
 .brand-mark {
   position: relative;
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border: 1px solid var(--rule-strong);
   background:
     linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
     linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+}
+
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-top: 1px solid var(--ink-dim);
+  border-left: 1px solid var(--ink-dim);
 }
 
 .brand-mark::after {
@@ -179,10 +187,10 @@ ol {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   background: var(--signal);
-  transform: translate(-50%, -50%);
+  transform: translate(-20%, -20%);
 }
 
 .brand-word {
