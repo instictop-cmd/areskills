@@ -62,9 +62,9 @@
   --ink-muted: #b0aea2;
   --ink-dim: #858378;
   --ink-faint: #858378;
+  --rule-strong: #626057;
 
   --rule: #262622;
-  --rule-strong: #3b3a34;
   --rule-dashed: #2e2e29;
 
   --signal: var(--signal-dark, #ff5a36);
@@ -95,8 +95,8 @@
 
   --ink: #191814;
   --ink-muted: #56544c;
-  --ink-dim: #76736a;
-  --ink-faint: #76736a;
+  --ink-dim: #65635b;
+  --ink-faint: #5d5b53;
 
   --rule: #d8d3c5;
   --rule-strong: #b8b2a2;

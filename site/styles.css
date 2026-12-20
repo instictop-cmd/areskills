@@ -481,6 +481,14 @@ ol {
   animation: settle var(--duration-long) var(--ease-mechanical) 80ms both;
 }
 
+.hero .plotter-ascii {
+  font-size: clamp(8px, 0.86vw, 12px);
+}
+
+.hero .plotter-stage {
+  min-height: 470px;
+}
+
 .plotter-head,
 .plotter-foot {
   display: flex;

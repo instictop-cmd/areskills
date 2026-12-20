@@ -112,13 +112,18 @@ function renderSummary() {
 
   const below = rows.filter((row) => row.margin < 10).length;
   const fleet = $("[data-fleet-status]");
-  fleet.dataset.state = below ? "warning" : "nominal";
-  fleet.innerHTML = `<i aria-hidden="true"></i> ${below ? `${below} DEGRADED` : "NOMINAL"}`;
+  fleet.dataset.state = rows.length === 0 ? "empty" : below ? "warning" : "nominal";
+  fleet.innerHTML = `<i aria-hidden="true"></i> ${rows.length === 0 ? "NO DATA" : below ? `${below} DEGRADED` : "NOMINAL"}`;
 
   const delta = $("[data-metric-delta]");
-  const diff = median - 11.6;
-  delta.dataset.direction = diff < 0 ? "down" : "up";
-  delta.textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(1)} vs prior window`;
+  if (rows.length === 0) {
+    delta.dataset.direction = "down";
+    delta.textContent = "no stations match";
+  } else {
+    const diff = median - 11.6;
+    delta.dataset.direction = diff < 0 ? "down" : "up";
+    delta.textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(1)} vs prior window`;
+  }
 }
 
 function renderTable() {
@@ -148,6 +153,7 @@ function renderTable() {
       state.chartStation = button.dataset.select;
       // Keep chart and budget on one station so the page never contradicts itself.
       renderAll();
+      document.querySelector(`[data-select="${state.selected}"]`)?.focus();
       announce(`${stations.find((s) => s.id === state.selected).name} selected.`);
     });
   });
@@ -183,6 +189,7 @@ function renderChart() {
   const event = `<line class="event-line" x1="${x(Math.round(values.length * 0.72))}" x2="${x(Math.round(values.length * 0.72))}" y1="${pad.top}" y2="${height - pad.bottom}"/><circle class="event-mark" cx="${x(Math.round(values.length * 0.72))}" cy="${pad.top + 4}" r="2.5"/><text class="event-label" x="${x(Math.round(values.length * 0.72)) + 6}" y="${pad.top + 7}">RAIN FADE</text>`;
 
   svg.innerHTML = `
+    <desc id="chart-svg-desc">A line plot of link margin in decibels for ${station.name}. Use the arrow keys to inspect samples. The full data is in the adjacent data table.</desc>
     <g>${grid}</g>
     <line class="axis-line" x1="${pad.left}" x2="${width - pad.right}" y1="${height - pad.bottom}" y2="${height - pad.bottom}"/>
     <line class="axis-line" x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${height - pad.bottom}"/>
@@ -201,52 +208,63 @@ function renderChart() {
   $("[data-chart-extent]").textContent = `PEAK ${Math.max(...values).toFixed(1)} / MIN ${Math.min(...values).toFixed(1)} dB`;
 
   const table = $("[data-chart-table]");
-  const step = Math.max(1, Math.floor(values.length / 12));
   table.innerHTML = values
-    .map((value, i) => ({ value, i }))
-    .filter(({ i }) => i % step === 0)
-    .slice(-12)
-    .map(({ value, i }) => `<tr><td>${timeLabel(i, values.length, state.range)}</td><td>${value.toFixed(2)}</td></tr>`)
+    .map((value, i) => `<tr><td>${timeLabel(i, values.length, state.range)}</td><td>${value.toFixed(2)}</td></tr>`)
     .join("");
 
   const crosshair = svg.querySelector(".crosshair");
   const dot = svg.querySelector(".crosshair-dot");
   const readoutTime = $("[data-readout-time]");
   const readoutValue = $("[data-readout-value]");
-  const svgPoint = (event) => {
-    const rect = svg.getBoundingClientRect();
-    const px = ((event.clientX - rect.left) / rect.width) * width;
-    return Math.max(0, Math.min(values.length - 1, Math.round(((px - pad.left) / innerW) * (values.length - 1))));
-  };
-  const scrub = (event) => {
-    const index = svgPoint(event);
-    svg.classList.add("is-scrubbing");
-    crosshair.setAttribute("x1", x(index));
-    crosshair.setAttribute("x2", x(index));
-    dot.setAttribute("cx", x(index));
-    dot.setAttribute("cy", y(values[index]));
-    readoutTime.textContent = timeLabel(index, values.length, state.range);
-    readoutValue.textContent = `${values[index].toFixed(1)} dB`;
-  };
-  svg.addEventListener("pointermove", scrub);
-  svg.addEventListener("pointerleave", () => svg.classList.remove("is-scrubbing"));
+
+  chartView = { svg, values, x, y, crosshair, dot, readoutTime, readoutValue, pad, width, innerW };
+
+  svg.setAttribute("role", "group");
+  svg.setAttribute("aria-label", `Interactive link margin plot for ${station.name}`);
   svg.setAttribute("tabindex", "0");
-  svg.setAttribute("aria-describedby", "chart-keyboard-hint");
-  readoutTime.textContent = timeLabel(values.length - 1, values.length, state.range);
-  readoutValue.textContent = `${values[values.length - 1].toFixed(1)} dB`;
+  svg.setAttribute("aria-describedby", "chart-keyboard-hint chart-svg-desc");
+
+  const last = values.length - 1;
+  showSample(last);
+}
+
+let chartView = null;
+
+function showSample(index) {
+  if (!chartView) return;
+  const { svg, values, x, y, crosshair, dot, readoutTime, readoutValue } = chartView;
+  const clamped = Math.max(0, Math.min(values.length - 1, index));
+  svg.dataset.index = clamped;
+  svg.classList.add("is-scrubbing");
+  crosshair.setAttribute("x1", x(clamped));
+  crosshair.setAttribute("x2", x(clamped));
+  dot.setAttribute("cx", x(clamped));
+  dot.setAttribute("cy", y(values[clamped]));
+  readoutTime.textContent = timeLabel(clamped, values.length, state.range);
+  readoutValue.textContent = `${values[clamped].toFixed(1)} dB`;
+  const live = $("[data-chart-live]");
+  if (live) live.textContent = `${timeLabel(clamped, values.length, state.range)}, ${values[clamped].toFixed(1)} decibels.`;
+}
+
+function bindChartOnce() {
+  const svg = $("[data-chart]");
+  if (!svg || svg.dataset.bound) return;
+  svg.dataset.bound = "true";
+  svg.addEventListener("pointermove", (event) => {
+    if (!chartView) return;
+    const rect = svg.getBoundingClientRect();
+    const px = ((event.clientX - rect.left) / rect.width) * chartView.width;
+    const index = Math.round(((px - chartView.pad.left) / chartView.innerW) * (chartView.values.length - 1));
+    showSample(index);
+  });
+  svg.addEventListener("pointerleave", () => svg.classList.remove("is-scrubbing"));
   svg.addEventListener("keydown", (event) => {
-    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const current = Number(svg.dataset.index ?? values.length - 1);
-    const next = Math.max(0, Math.min(values.length - 1, current + (event.key === "ArrowRight" ? 1 : -1)));
-    svg.dataset.index = next;
-    svg.classList.add("is-scrubbing");
-    crosshair.setAttribute("x1", x(next));
-    crosshair.setAttribute("x2", x(next));
-    dot.setAttribute("cx", x(next));
-    dot.setAttribute("cy", y(values[next]));
-    readoutTime.textContent = timeLabel(next, values.length, state.range);
-    readoutValue.textContent = `${values[next].toFixed(1)} dB`;
+    if (!chartView) return;
+    const current = Number(svg.dataset.index ?? chartView.values.length - 1);
+    const next = event.key === "Home" ? 0 : event.key === "End" ? chartView.values.length - 1 : current + (event.key === "ArrowRight" ? 1 : -1);
+    showSample(next);
   });
 }
 
@@ -308,6 +326,7 @@ $("#station-search").addEventListener("input", (event) => {
   state.search = event.target.value;
   renderTable();
   renderSummary();
+  announce(`${filtered().length} stations match.`);
 });
 
 $$("[data-sort]").forEach((button) => {
@@ -370,4 +389,5 @@ const clock = () => {
 clock();
 setInterval(clock, 1000);
 
+bindChartOnce();
 renderAll();
