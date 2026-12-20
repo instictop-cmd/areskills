@@ -161,6 +161,23 @@ function renderTable() {
 
 function renderChart() {
   const station = chartStation();
+  const noMatch = filtered().length === 0;
+  if (noMatch) {
+    $("[data-chart-station]").textContent = "no match";
+    $("[data-chart-id]").textContent = "—";
+    $("[data-chart-count]").textContent = "0 SAMPLES";
+    $("[data-chart-extent]").textContent = "PEAK — / MIN — dB";
+    $("[data-chart-table]").innerHTML = "";
+    $("[data-readout-time]").textContent = "--:--";
+    $("[data-readout-value]").textContent = "no data";
+    const emptyChart = $("[data-chart]");
+    const title = emptyChart.querySelector("#chart-svg-title");
+    const desc = emptyChart.querySelector("#chart-svg-desc");
+    if (title) title.textContent = "No matching station";
+    if (desc) desc.textContent = "No stations match the current filters. Clear a filter to show data.";
+    emptyChart.querySelectorAll(".series-line, .series-dot, .event-line, .event-mark, .event-label, .threshold-line").forEach((node) => node.setAttribute("visibility", "hidden"));
+    return;
+  }
   const values = seriesFor(station, state.range);
   const svg = $("[data-chart]");
   const width = 840;
@@ -278,6 +295,13 @@ function bindChartOnce() {
 }
 
 function renderBudget() {
+  if (filtered().length === 0) {
+    $("[data-budget-station]").textContent = "no match / clear a filter";
+    $("[data-budget-margin]").textContent = "—";
+    $("[data-budget-status]").textContent = "NO DATA";
+    $("[data-budget-status]").dataset.state = "empty";
+    return;
+  }
   const station = selectedStation();
   $("[data-budget-station]").textContent = `${station.name} / ${station.id}`;
   $("[data-budget-margin]").textContent = station.margin.toFixed(1);

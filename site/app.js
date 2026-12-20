@@ -261,6 +261,10 @@ function updatePlotReadout() {
   const plotY = document.querySelector("[data-plot-y]");
   if (plotX) plotX.textContent = String(plotPeak);
   if (plotY) plotY.textContent = valueAt(plotPeak).toFixed(2);
+  const cells = document.querySelector("[data-plot-cells]");
+  if (cells) cells.textContent = `${plotCols} × 26 CELLS`;
+  const summary = document.querySelector("[data-plot-summary]");
+  if (summary) summary.textContent = `An ASCII plot of a synthetic signal. The peak is at index ${plotPeak}, value ${valueAt(plotPeak).toFixed(2)}. This graphic is decorative; the same information is repeated in the readout below.`;
 }
 
 plotterField();

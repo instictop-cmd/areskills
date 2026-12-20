@@ -688,10 +688,12 @@ input[type="search"]::placeholder { color: var(--ink-faint); }
     border-bottom: 1px solid var(--rule);
     overflow-x: auto;
   }
+  .app-rail {
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+  }
   .rail-nav {
     display: flex;
     gap: 0;
-    mask-image: linear-gradient(to right, #000 92%, transparent);
   }
   .rail-nav a { white-space: nowrap; padding: 12px 7px; font-size: 11px; }
   .rail-index { font-size: 10px; }
