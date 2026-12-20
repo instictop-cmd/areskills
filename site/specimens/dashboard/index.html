@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Meridian Ground Control: an ARES dashboard specimen for monitoring satellite link quality.">
   <title>Meridian Ground Control — ARES specimen</title>
-  <link rel="preload" href="../../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/martian-mono-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/tokens.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -15,7 +15,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="app-shell">
     <header class="app-header">
-      <a class="app-brand" href="../../index.html" aria-label="ARES showcase home">
+      <a class="app-brand" href="../../index.html">
         <span class="app-brand-mark" aria-hidden="true">M</span>
         <span>MERIDIAN</span>
         <span class="app-brand-sub">GROUND CONTROL</span>
@@ -30,7 +30,7 @@
     </header>
 
     <aside class="app-rail" aria-label="Sections">
-      <nav class="rail-nav">
+      <nav class="rail-nav" aria-label="Dashboard sections">
         <a href="#overview" aria-current="page"><span class="rail-index">01</span>Overview</a>
         <a href="#stations"><span class="rail-index">02</span>Stations</a>
         <a href="#events"><span class="rail-index">03</span>Events</a>
@@ -103,7 +103,7 @@
               <p class="panel-sub"><span data-chart-id>ARC-01</span> · <span data-chart-window>6-hour window</span> · 1 sample / 5 min</p>
             </div>
             <div class="panel-actions">
-              <span class="live-tag"><i aria-hidden="true"></i> LIVE</span>
+              <span class="live-tag"><i aria-hidden="true"></i> SAMPLE</span>
               <details class="data-disclosure">
                 <summary>DATA</summary>
                 <div class="data-menu">
@@ -133,7 +133,7 @@
             </div>
           </div>
           <footer class="panel-foot">
-            <span>RANGE 8–16 dB</span>
+            <span>RANGE 6–18 dB</span>
             <span>DASHED = 10 dB THRESHOLD</span>
             <span data-chart-count>72 SAMPLES</span>
           </footer>

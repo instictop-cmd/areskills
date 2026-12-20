@@ -103,10 +103,10 @@ function renderSummary() {
   const healthy = rows.filter((row) => row.margin >= 10).length;
   const open = events.filter((event) => event.state === "open").length;
 
-  $("[data-metric-margin]").textContent = median.toFixed(1);
+  $("[data-metric-margin]").textContent = rows.length ? median.toFixed(1) : "NO DATA";
   $("[data-metric-stations]").innerHTML = `${healthy}<small>/${rows.length}</small>`;
   $("[data-metric-loss]").innerHTML = `${loss.toFixed(2)}<small>%</small>`;
-  $("[data-metric-bitrate]").innerHTML = `${bitrate.toFixed(1)}<small>Gbps</small>`;
+  $("[data-metric-bitrate]").innerHTML = `${bitrate.toFixed(2)}<small>Mbps</small>`;
   $("[data-metric-events]").textContent = String(open).padStart(2, "0");
   $("[data-region-label]").textContent = state.region === "all" ? "ALL REGIONS" : state.region.toUpperCase();
 
@@ -322,11 +322,23 @@ $("#region-filter").addEventListener("change", (event) => {
   announce(`Region filter: ${state.region}. ${visible.length} stations visible.`);
 });
 
+let searchTimer;
 $("#station-search").addEventListener("input", (event) => {
   state.search = event.target.value;
+  const visible = filtered();
+  if (visible.length && !visible.some((station) => station.id === state.selected)) {
+    state.selected = visible[0].id;
+    state.chartStation = visible[0].id;
+  }
   renderTable();
   renderSummary();
-  announce(`${filtered().length} stations match.`);
+  renderChart();
+  renderBudget();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const count = filtered().length;
+    announce(`${count} ${count === 1 ? "station matches" : "stations match"}.`);
+  }, 250);
 });
 
 $$("[data-sort]").forEach((button) => {
@@ -357,6 +369,10 @@ $("[data-reset]").addEventListener("click", () => {
   $("#region-filter").value = "all";
   $("#station-search").value = "";
   $$("[data-range]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.range === "6h")));
+  state.sort = { key: "margin", direction: "desc" };
+  $$("[data-sort]").forEach((button) => {
+    button.closest("th").setAttribute("aria-sort", button.dataset.sort === "margin" ? "descending" : "none");
+  });
   renderAll();
   announce("Filters reset.");
 });
@@ -387,7 +403,20 @@ const clock = () => {
   });
 };
 clock();
-setInterval(clock, 1000);
+
+const railLinks = $$(".rail-nav a");
+if ("IntersectionObserver" in window) {
+  const sections = railLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    railLinks.forEach((link) => {
+      if (link.getAttribute("href") === `#${visible.target.id}`) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.4] });
+  sections.forEach((section) => observer.observe(section));
+}
 
 bindChartOnce();
 renderAll();
