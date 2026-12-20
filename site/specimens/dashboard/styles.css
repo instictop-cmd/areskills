@@ -559,7 +559,7 @@ input[type="search"]::placeholder { color: var(--ink-faint); }
 
 /* Table */
 
-.table-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 .data-table {
   width: 100%;
@@ -731,6 +731,7 @@ input[type="search"]::placeholder { color: var(--ink-faint); }
 
 @media (max-width: 760px) {
   .data-table { min-width: 0; }
+  .table-scroll { overflow-x: auto; scrollbar-width: thin; }
   .data-table th:nth-child(4), .data-table td:nth-child(4),
   .data-table th:nth-child(5), .data-table td:nth-child(5),
   .data-table th:nth-child(6), .data-table td:nth-child(6) { display: none; }

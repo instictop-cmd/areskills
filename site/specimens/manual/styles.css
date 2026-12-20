@@ -3,7 +3,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.55; overflow-x: hidden; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.55; }
 ::selection { background: var(--selection); }
 h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; }
 h1, h2, h3 { font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; }
