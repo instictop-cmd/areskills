@@ -1509,11 +1509,13 @@ ol {
   height: 22px;
   margin: 0 0 10px;
   appearance: none;
-  background: transparent;
+  background:
+    linear-gradient(var(--rule-strong), var(--rule-strong)) center / 100% 2px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) left center / calc((var(--value, 5) - var(--min, 1)) / (var(--max, 10) - var(--min, 1)) * 100%) 2px no-repeat;
   accent-color: var(--signal);
 }
-.lab-sliders input::-webkit-slider-runnable-track { height: 2px; background: var(--rule-strong); }
-.lab-sliders input::-moz-range-track { height: 2px; background: var(--rule-strong); }
+.lab-sliders input::-webkit-slider-runnable-track { height: 2px; background: transparent; }
+.lab-sliders input::-moz-range-track { height: 2px; background: transparent; }
 .lab-sliders input::-moz-range-thumb { width: 12px; height: 18px; border: 1px solid var(--ink); border-radius: 0; background: var(--ink); }
 .lab-sliders input::-webkit-slider-thumb {
   appearance: none;

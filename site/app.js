@@ -240,7 +240,9 @@ if (lab) {
     lab.querySelector("[data-lab-preview-signal]").textContent = state.signal.toUpperCase();
     lab.querySelector("[data-lab-preview-no]").textContent = String(4 + state.plotter).padStart(3, "0");
     lab.querySelector("[data-lab-density-value]").textContent = state.density;
+    lab.querySelector("[data-lab-density]").style.setProperty("--value", state.density);
     lab.querySelector("[data-lab-plotter-value]").textContent = state.plotter;
+    lab.querySelector("[data-lab-plotter]").style.setProperty("--value", state.plotter);
     lab.querySelector("[data-lab-card]").textContent =
       `EXPRESSION  ${state.expression[0].toUpperCase() + state.expression.slice(1)}\nSIGNAL      ${state.signal[0].toUpperCase() + state.signal.slice(1)}\nDENSITY     ${state.density} / 10\nPLOTTER     ${state.plotter} / 10\nMOTION      mechanical`;
 
