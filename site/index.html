@@ -220,16 +220,17 @@
 
         <article class="plate-cell plate-plotter">
           <header class="cell-head"><span>PLOTTER / 05</span><span>REAL MARKS ONLY</span></header>
-          <pre class="plate-ascii" aria-hidden="true">+---[ 001 ]----------------+
-|  .  .  .  .  .  .  .  .  |
-|  .  .  .  +--+  .  .  .  |
-|  .  .  .  |  |  .  .  .  |
-|  .  +-----+  +-----+  .  |
-|  .  |     .     .  |  .  |
-|  +--+     .     .  +--+  |
-|                          |
-+--------------------------+</pre>
-          <p class="cell-note">ASCII is a measuring instrument, not wallpaper. Every mark maps to something.</p>
+          <div class="plate-plotter-body">
+            <pre class="plate-ascii" data-pipeline aria-hidden="true"></pre>
+            <dl class="pipeline-spec">
+              <div><dt>BRIEF</dt><dd>subject, audience, job, material</dd></div>
+              <div><dt>DIRECTION</dt><dd>one thesis, one moment, three avoids</dd></div>
+              <div><dt>TOKENS</dt><dd>mode, signal, type, space, motion</dd></div>
+              <div><dt>BUILD</dt><dd>complete surface, real states, both widths</dd></div>
+              <div><dt>CHECK</dt><dd>squint, screenshot, subtract, contrast, keys</dd></div>
+            </dl>
+          </div>
+          <p class="cell-note">Every mark maps to a step. The checkpoint is the only signal-coloured stop.</p>
         </article>
       </div>
     </section>
@@ -295,11 +296,8 @@ MOTION      mechanical</pre>
               <div><span>MOTION</span><b>MECH.</b></div>
             </div>
             <div class="lab-meter" aria-hidden="true"><span style="--on:1"></span><span style="--on:1"></span><span style="--on:1"></span><span style="--on:.7"></span><span style="--on:0"></span><span style="--on:0"></span><span style="--on:0"></span><span style="--on:0"></span></div>
-            <pre class="lab-ascii" aria-hidden="true" data-lab-ascii>01 ┤      ╱╲
-02 ┤  ╱╲ ╱  ╲
-03 ┤ ╱  ╳    ╲
-04 ┤╱      ◆  ╲</pre>
-            <div class="lab-row"><span>X 34</span><span>Y 0.86</span><span>SIG <b data-lab-preview-signal>VERMILION</b></span></div>
+            <pre class="lab-ascii" aria-hidden="true" data-lab-ascii></pre>
+            <div class="lab-row"><span>X <b data-lab-x>--</b></span><span>Y <b data-lab-y>--</b></span><span>PEAK <b data-lab-peak>--</b></span><span>SIG <b data-lab-preview-signal>VERMILION</b></span></div>
             <div class="lab-actions"><span class="lab-button">Primary</span><span class="lab-button lab-button-quiet">Secondary</span></div>
           </div>
         </div>

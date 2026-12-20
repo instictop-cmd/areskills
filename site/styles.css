@@ -1070,6 +1070,33 @@ ol {
   cursor: not-allowed;
 }
 
+.plate-plotter-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: start;
+}
+
+.pipeline-spec {
+  display: grid;
+  align-content: start;
+  margin-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+
+.pipeline-spec div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.pipeline-spec dt { color: var(--ink-dim); letter-spacing: 0.04em; }
+.pipeline-spec dd { margin: 0; color: var(--ink-muted); text-align: right; }
+
 .plate-ascii {
   margin-top: 22px;
   overflow: hidden;
@@ -1082,6 +1109,10 @@ ol {
 
 .plate-ascii::selection {
   background: var(--signal-soft);
+}
+
+.plate-ascii .hot {
+  color: var(--signal);
 }
 
 /* ── Specimens ────────────────────────────────────────────────── */

@@ -205,7 +205,45 @@ if (copyButton) {
   });
 }
 
+function pipelinePlate() {
+  const target = document.querySelector("[data-pipeline]");
+  if (!target) return;
+  const steps = ["BRIEF", "DIRECTION", "TOKENS", "BUILD", "CHECK"];
+  const sequence = steps.map((step, i) => `[${String(i + 1).padStart(2, "0")} ${step}]`).join("→");
+  const width = sequence.length + 8;
+  const start = 4;
+  const checkStart = sequence.lastIndexOf("[05 CHECK]");
+  const checkCol = start + checkStart + 5;
+  const rows = 5;
+  const grid = Array.from({ length: rows }, () => Array(width).fill(" "));
+
+  for (let col = 0; col < width; col += 1) {
+    grid[0][col] = col === 0 ? "┌" : col === width - 1 ? "┐" : "─";
+    grid[rows - 1][col] = col === 0 ? "└" : col === width - 1 ? "┘" : "─";
+  }
+  for (let r = 1; r < rows - 1; r += 1) {
+    grid[r][0] = "│";
+    grid[r][width - 1] = "│";
+  }
+  [...sequence].forEach((char, offset) => {
+    grid[2][start + offset] = char;
+  });
+  grid[1][checkCol] = "┊";
+  grid[3][checkCol] = "◆";
+
+  target.innerHTML = grid
+    .map((line) =>
+      line
+        .map((char, col) =>
+          col === checkCol && "◆┊".includes(char) ? `<span class="hot">${char}</span>` : char,
+        )
+        .join(""),
+    )
+    .join("\n");
+}
+
 paintSwatches();
+pipelinePlate();
 const peakValue = valueAt(plotPeak);
 const plotX = document.querySelector("[data-plot-x]");
 const plotY = document.querySelector("[data-plot-y]");
@@ -227,6 +265,58 @@ if (lab) {
     index: ["Selected <em>work</em>", "Six projects, ordered by year. Every mark maps to a record."],
   };
 
+  function labValueAt(x) {
+    const detail = 0.12 + state.plotter * 0.035;
+    return (
+      0.48 +
+      0.2 * Math.sin(x / 6.2) +
+      detail * Math.sin((x + 2) / 2.4) +
+      detail * 0.6 * Math.cos(x / 9.3)
+    );
+  }
+
+  function drawLabPlot() {
+    const target = lab.querySelector("[data-lab-ascii]");
+    if (!target) return;
+    const cols = 34;
+    const rows = Math.max(2, Math.min(6, Math.round(state.density / 2) + 1));
+    const values = Array.from({ length: cols }, (_, i) => Math.max(0.03, Math.min(0.97, labValueAt(i))));
+    const yOf = (v) => Math.round((1 - v) * (rows - 1));
+    const grid = Array.from({ length: rows }, () => Array(cols).fill(" "));
+    const kinds = Array.from({ length: rows }, () => Array(cols).fill(""));
+
+    let prev = yOf(values[0]);
+    grid[prev][0] = "├";
+    kinds[prev][0] = "trace";
+    for (let col = 1; col < cols; col += 1) {
+      const y = yOf(values[col]);
+      if (y === prev) grid[y][col] = "─";
+      else {
+        grid[y][col] = y > prev ? "╲" : "╱";
+        for (let row = Math.min(y, prev) + 1; row < Math.max(y, prev); row += 1) {
+          grid[row][col] = "│";
+          kinds[row][col] = "trace";
+        }
+      }
+      kinds[y][col] = "trace";
+      prev = y;
+    }
+
+    const peakIndex = values.indexOf(Math.max(...values));
+    grid[yOf(values[peakIndex])][peakIndex] = "◆";
+    kinds[yOf(values[peakIndex])][peakIndex] = "hot";
+
+    const lines = grid.map((row, index) => {
+      const label = index === 0 ? "1.0" : index === rows - 1 ? "0.0" : "   ";
+      return `${label}┤${row.map((char, col) => (kinds[index][col] ? `<span class="${kinds[index][col]}">${char}</span>` : char)).join("")}`;
+    });
+
+    target.innerHTML = lines.join("\n");
+    lab.querySelector("[data-lab-x]").textContent = String(peakIndex);
+    lab.querySelector("[data-lab-y]").textContent = values[peakIndex].toFixed(2);
+    lab.querySelector("[data-lab-peak]").textContent = `${values[peakIndex].toFixed(2)}`;
+  }
+
   function renderLab() {
     preview.dataset.expression = state.expression;
     preview.dataset.density = state.density <= 3 ? "sparse" : state.density >= 7 ? "dense" : "standard";
@@ -246,8 +336,7 @@ if (lab) {
     lab.querySelector("[data-lab-card]").textContent =
       `EXPRESSION  ${state.expression[0].toUpperCase() + state.expression.slice(1)}\nSIGNAL      ${state.signal[0].toUpperCase() + state.signal.slice(1)}\nDENSITY     ${state.density} / 10\nPLOTTER     ${state.plotter} / 10\nMOTION      mechanical`;
 
-    const ascii = lab.querySelector("[data-lab-ascii]");
-    if (ascii) ascii.style.opacity = String(0.35 + state.plotter * 0.065);
+    drawLabPlot();
 
     const url = new URL(location.href);
     url.searchParams.set("expr", state.expression);
