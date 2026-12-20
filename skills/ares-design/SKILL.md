@@ -116,7 +116,7 @@ Build the complete page at desktop and phone widths. In a real browser, check:
 Fix the biggest problem first. Repeat until the page passes `references/review.md`, not until it merely renders.
 
 ### 6. Deliver honestly
-If the `ares` CLI is available, run `ares check <path>` and address its failures. State what changed, what was verified, and what was not. If data is illustrative, say so. If a check could not run, say that instead of implying it passed.
+If the ARES CLI is available, run `npx areskills check <path>` (or `ares check <path>` when the bin is on PATH) and address its failures. State what changed, what was verified, and what was not. If data is illustrative, say so. If a check could not run, say that instead of implying it passed.
 
 ## The three tests
 
